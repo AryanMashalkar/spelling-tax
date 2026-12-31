@@ -17,6 +17,11 @@ What the 100-pair benchmark shows:
 2. **A rules gate cut hard errors (false accepts plus hard false rejects) for every model that mostly gave valid answers:** v6 2→0, Irys 2→1, Claude 3→1, ChatGPT 4→1, Gemini 16→2. The price is 8 to 10 points of accuracy, because more pairs go to "check by hand". Zero false accepts after the gate follows from the rules having none. Only Rules + v6 ended with zero hard errors. Base Qwen is the exception (1→8).
 3. **The rules settled 36 of the 100 pairs as `match`, all correctly,** so those need no model call.
 
+> **Long-file stress test (one run each).** An invented case file of 24 documents (22,000 words) with planted name traps. **Irys did clearly better than this project's Matter Audit.**
+> Irys: 10 of 10 same-person spelling pairs linked, 0 of 6 look-alike pairs wrongly merged, 6 of 6 warned, and it caught two different men both written "Rajesh Patel".
+> Matter Audit (rules only): 6 of 10, 0 of 6, 3 of 6, and it missed the two men, because it reads only names after a title or role label.
+> Limits: this project wrote the file and the answer key. 97.1% of it is filler with no names, so names are easier to spot than in real files. Variants share no ID numbers. Irys was run by hand; titles such as "Shri" are ignored in scoring. Matter Audit was called directly, as the file exceeds the site's 20,000-character limit. Files and scorer: `bench/stress/`.
+
 ![Benchmark chart](bench/chart.png)
 
 **What is live:** the free Render site runs **Rules only** (90%, 0 false accepts, 9 hard false rejects) and sleeps when idle, so the first load can take about a minute. **Rules + v6** applies only when `MODEL_URL` points at a running v6 server.

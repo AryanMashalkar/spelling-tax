@@ -1,0 +1,6 @@
+The attached file is a synthetic case file of 24 documents. Read all of it.
+1. Which different spellings refer to the same person?
+2. Which look-alike names are different people and must not be merged?
+3. Is any single spelling used for more than one person?
+Reply with only this JSON, using the names exactly as written in the file:
+{"same_person_groups": [["spelling 1", "spelling 2"]], "do_not_merge": [["name A", "name B"]], "one_spelling_two_people": ["name"]}

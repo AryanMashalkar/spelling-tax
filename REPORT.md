@@ -92,6 +92,11 @@ All verdicts for 14 such pairs are in `bench/disagreements.json` and on the live
 - Ablation, not a benchmark score: mapping each reason code to its parent decision gives 61%.
 - So part of the gap is format and a large part is judgment. A run with two random tokens added was stopped at 22 of 100 and has no score.
 
+> **Long-file stress test (one run each).** An invented case file of 24 documents (22,000 words) with planted name traps. **Irys did clearly better than this project's Matter Audit.**
+> Irys: 10 of 10 same-person spelling pairs linked, 0 of 6 look-alike pairs wrongly merged, 6 of 6 warned, and it caught two different men both written "Rajesh Patel".
+> Matter Audit (rules only): 6 of 10, 0 of 6, 3 of 6, and it missed the two men, because it reads only names after a title or role label.
+> Limits: this project wrote the file and the answer key. 97.1% of it is filler with no names, so names are easier to spot than in real files. Variants share no ID numbers. Irys was run by hand; titles such as "Shri" are ignored in scoring. Matter Audit was called directly, as the file exceeds the site's 20,000-character limit. Files and scorer: `bench/stress/`.
+
 ## Contribution to Irys: a name check for Blackboard MCP
 
 The Blackboard stores names as free text and does not compare them. The pull request adds `entity_resolution`, a read-only tool that is off unless `BLACKBOARD_ENTITY_RESOLUTION=1`. It reads names from records, compares them with plain rules across Indic scripts, and reports likely same-person pairs, pairs that need proof and pairs easy to mix up. It never edits the board. On four synthetic documents it flags three spellings of Laxmi Devi as likely one person and keeps Amit / Sumit Sharma and R. / S. Kumar apart. It has 30 new tests; the existing suites pass. This is a test on synthetic data, not an accuracy claim.

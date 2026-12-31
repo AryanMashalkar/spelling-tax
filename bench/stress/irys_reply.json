@@ -1,0 +1,16 @@
+{"same_person_groups": [
+ ["Reddy Suresh Babu", "Suresh Babu Reddy", "Shri Suresh Babu Reddy"],
+ ["Gurprit Singh Gill", "Gurpreet Singh Gill"],
+ ["Mohammed Irfan Shaikh", "Mohd. Irfan Sheikh"],
+ ["Shri लक्ष्मी देवी", "Lakshmi Devi", "Laxmi Devi", "लक्ष्मी देवी"],
+ ["Aishwarya Rao", "Ishwarya Rao"],
+ ["Priyanka Chatterjee", "Priyanka Chattopadhyay"],
+ ["Venkatesh Iyer", "வெங்கடேஷ் ஐயர்"],
+ ["Debashish Mukherjee", "দেবাশীষ মুখার্জী"],
+ ["Rakesh Chandra Gupta", "Shri Rakesh Chandra Gupta"]
+],
+"do_not_merge": [
+ ["Amit Sharma", "Sumit Sharma"], ["R. Kumar", "S. Kumar"], ["Suneel Verma", "Sunita Verma"],
+ ["Meera Nair", "Meena Nair"], ["Sunil Kumar Jain", "Anil Kumar Jain"], ["Ramesh Chandra Gupta", "Rakesh Chandra Gupta"]
+],
+"one_spelling_two_people": ["Shri Rajesh Patel"]}
