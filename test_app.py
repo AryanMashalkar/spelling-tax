@@ -1,3 +1,4 @@
+import re
 import json, os, socket, threading, time, unittest, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -120,7 +121,8 @@ class ApiTest(unittest.TestCase):
         self.assertIn("text/html", head["Content-Type"])
         self.assertIn("default-src 'none'", head["Content-Security-Policy"])
         for want in ("Not official", "not logged or stored", "textContent"): self.assertIn(want, page)
-        for bad in ("innerHTML", "http://", "https://", "src="): self.assertNotIn(bad, page)
+        for bad in ("innerHTML", "http://", "src="): self.assertNotIn(bad, page)
+        self.assertNotIn("https://", re.sub(r"<meta\s[^>]*>", "", page))  # link-preview tags only
 
     def test_head_and_query_string(self):
         for path in ("/", "/?x=1", "/api/health?x=1"):

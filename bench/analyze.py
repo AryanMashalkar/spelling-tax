@@ -1,5 +1,6 @@
 """Offline analysis of bench/results.json (no model calls). Writes analysis.json and disagreements.json.
 Token counts come from bench/token_counts.json if present (see --fetch-tokens URL)."""
+import math
 import collections, json, pathlib, re, statistics, sys, time, urllib.request
 
 HERE = pathlib.Path(__file__).parent
@@ -9,6 +10,22 @@ import app, rules
 LABELS = ("match", "borderline", "likely_reject")
 SCRIPTS = {"Tamil": (0xB80, 0xBFF), "Devanagari": (0x900, 0x97F), "Telugu": (0xC00, 0xC7F), "Gujarati": (0xA80, 0xAFF), "Bengali": (0x980, 0x9FF)}
 MODELS = ("qwen_v6", "irys", "claude", "chatgpt", "gemini", "qwen_base")
+
+def stats(rows):
+    """95% Wilson interval per model, and two-sided exact McNemar on the pairs where exactly one of two models is right."""
+    right = {}
+    for r in rows:
+        right.setdefault(r["model"], {})[r["id"]] = r["status"] == "OK" and r["prediction"] == r["gold"]
+    def wilson(k, n, z=1.959963984540054):
+        mid, half, d = k / n + z * z / (2 * n), z * math.sqrt(k / n * (1 - k / n) / n + z * z / (4 * n * n)), 1 + z * z / n
+        return [round(100 * (mid - half) / d, 1), round(100 * (mid + half) / d, 1)]
+    def mcnemar(a, b):
+        x = sum(right[a][i] and not right[b][i] for i in right[a]); y = sum(right[b][i] and not right[a][i] for i in right[a])
+        p = min(1.0, 2 * sum(math.comb(x + y, i) for i in range(min(x, y) + 1)) / 2 ** (x + y))
+        return {"only_first_right": x, "only_second_right": y, "p": round(p, 5)}
+    return {"wilson95": {m: wilson(sum(v.values()), len(v)) for m, v in right.items()},
+            "mcnemar": {f"{a} vs {b}": mcnemar(a, b) for a in ("qwen_v6", "irys") for b in ("claude", "chatgpt", "gemini")}}
+
 
 def script(a, b):
     return next((n for n, (lo, hi) in SCRIPTS.items() if any(lo <= ord(c) <= hi for c in a + b)), "Latin only")
@@ -102,6 +119,7 @@ def main():
         picked[k] = "Irys and v6 right; " + " and ".join(x for x in ("Gemini" if wrong("gemini", k) else "", "ChatGPT" if wrong("chatgpt", k) else "") if x) + " wrong"
     cards = [card(k, why) for k, why in picked.items()]
     (HERE / "disagreements.json").write_text(json.dumps(cards, ensure_ascii=False, indent=1))
+    out["stats"] = stats(json.loads((HERE / "results.json").read_text(encoding="utf-8"))["rows"])
     (HERE / "analysis.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps({"gate": {m: [(v[x]["accuracy"], v[x]["false_accepts"], v[x]["hard_false_rejects"], v[x]["borderline_pct"]) for x in ("before", "after")] for m, v in out["gate"].items()},
                       "rules": out["scores"]["rules_only"], "fast": out["fast_path"],

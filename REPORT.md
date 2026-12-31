@@ -34,6 +34,7 @@ Track 1 report by Aryan Mashalkar. Live demo: https://spelling-tax.onrender.com 
 - ChatGPT (20 pairs per prompt), Irys and Gemini (50) were run by hand in free web chats. Only decisions were saved, not reasons or the exact prompt wording. Gemini's model was set to "Auto".
 - Claude (Sonnet 5.6) ran in two fresh sub-agents given only the names, 50 pairs each, no tools and no correct answers. The prompts are in `bench/claude_prompt_*.txt`.
 - Each system ran once.
+- 95% Wilson intervals for accuracy (%): v6 and Irys 93.0–99.4, Claude 91.5–99.0, Rules only 82.6–94.5, ChatGPT 81.4–93.7, Rules + v6 80.2–93.0, Gemini 75.6–89.9, base Qwen 17.5–34.3. Paired exact McNemar: neither v6 nor Irys differs detectably from Claude (p = 1.0); against ChatGPT p = 0.012 (v6) and 0.004 (Irys), against Gemini p = 0.0001 for both. These are uncorrected: v6 against ChatGPT would not survive a correction for six comparisons.
 
 ## The rules gate on every model
 
@@ -50,7 +51,7 @@ The site never lets a model turn a rules non-match into `match`; disagreement be
 | Gemini | 84%, 16, 11% | 75%, 2, 34% |
 | Base Qwen | 25%, 1, 3% | 83%, 8, 8% |
 
-Read this carefully. Zero false accepts after the gate is guaranteed by its design, because the rules made no false accept on this set. The finding is the size of the trade: about 9 to 10 points of accuracy for models that were already strong. It does not remove hard false rejects. Base Qwen's gated numbers mostly reflect the rules filling in for replies it could not use.
+Read this carefully. Zero false accepts after the gate is guaranteed by its design, because the rules made no false accept on this set. The finding is the size of the trade: 8 to 10 points of accuracy for models that were already strong. It does not remove hard false rejects. Base Qwen's gated numbers mostly reflect the rules filling in for replies it could not use.
 
 **Fast path.** The rules said `match` on 36 pairs, all truly matches. v6, Irys, Claude and ChatGPT agreed on all 36 and Gemini on 35, so skipping the model there would save 36% of model calls on this set.
 

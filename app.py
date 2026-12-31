@@ -13,7 +13,7 @@ batch_pairs = 0  # counted apart from single checks; resets on restart
 ENGINE = os.environ.get("MODEL_LABEL", "Qwen3.5-4B v6") + " + Rules"
 BENCH = pathlib.Path(__file__).with_name("bench") / "results.json"
 PAGE = pathlib.Path(__file__).with_name("demo.html").read_bytes()
-CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; font-src data:"
+CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; font-src data:; img-src data:"
 
 def allow(ip, now):
     with lock:

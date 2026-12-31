@@ -816,5 +816,73 @@
     "max": 2.5
    }
   }
+ },
+ "stats": {
+  "wilson95": {
+   "rules_only": [
+    82.6,
+    94.5
+   ],
+   "qwen_v6": [
+    93.0,
+    99.4
+   ],
+   "qwen_base": [
+    17.5,
+    34.3
+   ],
+   "irys": [
+    93.0,
+    99.4
+   ],
+   "claude": [
+    91.5,
+    99.0
+   ],
+   "chatgpt": [
+    81.4,
+    93.7
+   ],
+   "rules+v6": [
+    80.2,
+    93.0
+   ],
+   "gemini": [
+    75.6,
+    89.9
+   ]
+  },
+  "mcnemar": {
+   "qwen_v6 vs claude": {
+    "only_first_right": 2,
+    "only_second_right": 1,
+    "p": 1.0
+   },
+   "qwen_v6 vs chatgpt": {
+    "only_first_right": 10,
+    "only_second_right": 1,
+    "p": 0.01172
+   },
+   "qwen_v6 vs gemini": {
+    "only_first_right": 14,
+    "only_second_right": 0,
+    "p": 0.00012
+   },
+   "irys vs claude": {
+    "only_first_right": 1,
+    "only_second_right": 0,
+    "p": 1.0
+   },
+   "irys vs chatgpt": {
+    "only_first_right": 9,
+    "only_second_right": 0,
+    "p": 0.00391
+   },
+   "irys vs gemini": {
+    "only_first_right": 14,
+    "only_second_right": 0,
+    "p": 0.00012
+   }
+  }
  }
 }
