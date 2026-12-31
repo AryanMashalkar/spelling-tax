@@ -13,14 +13,37 @@ license: mit
 
 **Informational only. Never enter real ID numbers. Not a PAN, Aadhaar or EPFO decision.** Checked names are not logged or stored; only pairs you choose to flag are saved.
 
+
+**Live:** https://spelling-tax.onrender.com (free instance, rules only; it sleeps when idle, so the first load can take about a minute).
 ## Run
 `python3 app.py` then open http://localhost:8000 (no installs needed; `pip install -r requirements.txt` adds token counts).
 
 ## Benchmark
 `git clone https://github.com/AryanMashalkar/kyc-name-match-judge ../aryanmashalkar/kyc-name-match-judge` (or set `KYC_REPO`), then `python3 bench/run_benchmark.py`. Models without credentials are written as PENDING. See `.env.example`, and `--help` for importing answers from web-only tools. Results go to `bench/results.json` and `.csv`.
 
+![Benchmark chart](bench/benchmark_chart.png)
+
+100 held-out pairs (60 from the v6 blind test, 40 document-format). "False accept" is a `match` on a pair that is not one; "hard false reject" is `likely_reject` on a true match.
+
+| Model | Accuracy | False accepts (of 54) | Hard false rejects |
+|---|---|---|---|
+| Qwen3.5-4B v6 (this project) | 98.0% | 2 (3.7%) | 0 |
+| Irys, web, Thorough mode | 98.0% | 1 (1.9%) | 1 |
+| Rules only (what the free deploy runs) | 90.0% | 0 | 9 |
+| ChatGPT, web | 89.0% | 3 (5.6%) | 1 |
+| Rules + v6 (only when v6 is connected) | 88.0% | 0 | 0 |
+| Gemini, web, model "Auto" | 84.0% | 14 (25.9%) | 2 |
+| Base Qwen3.5-4B (Q8, CPU) | 25.0% | 0 | 1 |
+| Claude | PENDING | PENDING | PENDING |
+
+Read with care:
+- The pairs are mostly synthetic and follow the labelling policy v6 was trained on. The other models were not trained on it. A 1 or 2 pair difference means nothing at this size.
+- Web tools were run by hand in free chats, 20 to 50 pairs per prompt (ChatGPT 20, Irys and Gemini 50). Only the decision field was saved, and the exact prompt wording was not.
+- Base Qwen got v6's short prompt. 67 of its 100 replies used a label that is not allowed (mostly `SCRIPT_VARIANT` as the decision), counted as wrong.
+- In the hybrid gate, 12 disagreements go to `borderline`.
+
 ## Model and deploy
-The v6 weights are not in this repo (see [AryanM121 on Hugging Face](https://huggingface.co/AryanM121/kyc-name-match-judge-qwen3.5-4b-v6-GGUF)). Point `MODEL_URL` or `HF_ENDPOINT` at a server running them; otherwise the site runs rules-only and says so. Deploy with `Dockerfile` (Hugging Face Space, Docker SDK) or `render.yaml`.
+The v6 weights are not in this repo (see [AryanM121 on Hugging Face](https://huggingface.co/AryanM121/kyc-name-match-judge-qwen3.5-4b-v6-GGUF)). Point `MODEL_URL` or `HF_ENDPOINT` at a server running them; otherwise the site runs rules-only and says so. The live site is a Render free web service built from `Dockerfile`.
 
 To run v6 locally: `pip install llama-cpp-python jinja2`, then `python bench/serve_gguf.py v6.gguf` and set `MODEL_URL=http://127.0.0.1:8081`.
 

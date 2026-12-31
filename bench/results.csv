@@ -799,806 +799,1406 @@ DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initi
 
 Name A: ABHINAV MUKUND KHANNA
 Name B: Abhinav Vasudev Khanna","{""decision"": ""DIFFERENT"", ""reason"": ""MIDDLE_NAME_MISMATCH""}",185,18,10726
-1,Srinivasa,ஸ்ரீநிவாசன்,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+1,Srinivasa,ஸ்ரீநிவாசன்,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Srinivasa
-Name B: ஸ்ரீநிவாசன்",URLError,,,
-2,Lipa,தீபா,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ஸ்ரீநிவாசன்","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Tamil).""}",183,32,17234
+2,Lipa,தீபா,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Lipa
-Name B: தீபா",URLError,,,
-3,Divakar,திவாகர்,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: தீபா","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names 'Lipa' and 'தீபா' represent the same name in different scripts (Latin and Tamil).""}",174,38,20121
+3,Divakar,திவாகர்,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Divakar
-Name B: திவாகர்",URLError,,,
-4,Rucha,ருசி,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: திவாகர்","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but written in different scripts (English vs. Tamil).""}",175,30,18456
+4,Rucha,ருசி,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Rucha
-Name B: ருசி",OSError,,,
-5,Udhai,ઉધઈ,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ருசி","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but written in different scripts (Latin vs. Tamil).""}",173,30,13607
+5,Udhai,ઉધઈ,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Udhai
-Name B: ઉધઈ",OSError,,,
-6,Shobhna,શોભના,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ઉધઈ","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Gujarati).""}",173,33,13833
+6,Shobhna,શોભના,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Shobhna
-Name B: શોભના",OSError,,,
-7,જીત,Heet,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: શોભના","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Gujarati).""}",176,33,15510
+7,જીત,Heet,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: જીત
-Name B: Heet",OSError,,,
-8,ঝঙ্কার,Jhankar,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Heet","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",173,18,15066
+8,ঝঙ্কার,Jhankar,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: ঝঙ্কার
-Name B: Jhankar",OSError,,,
-9,Rathini,রথীন,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Jhankar","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The names represent the same entity with different scripts (Bengali vs. Latin) and casing, which falls under the accepted alternate spelling/script variant category.""}",176,45,25731
+9,Rathini,রথীন,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Rathini
-Name B: রথীন",OSError,,,
-10,Karime,করিম,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: রথীন","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Bengali).""}",173,33,21818
+10,Karime,করিম,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Karime
-Name B: করিম",OSError,,,
-11,Anselm,আনসেল্ম,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: করিম","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Bengali).""}",172,33,19243
+11,Anselm,আনসেল্ম,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Anselm
-Name B: আনসেল্ম",OSError,,,
-12,Vyaas,વ્યાસ,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: আনসেল্ম","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but differ in script (Latin vs. Bengali).""}",176,30,19039
+12,Vyaas,વ્યાસ,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Vyaas
-Name B: વ્યાસ",OSError,,,
-13,அசின்,Asin,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: વ્યાસ","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Gujarati).""}",174,33,21577
+13,அசின்,Asin,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: அசின்
-Name B: Asin",OSError,,,
-14,திருமூர்த்தி,Thirumoorthi,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Asin","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and spelling, differing only by script (Tamil vs. English).""}",173,33,22403
+14,திருமூர்த்தி,Thirumoorthi,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: திருமூர்த்தி
-Name B: Thirumoorthi",OSError,,,
-15,அனுபல்லவி,Anupallavi,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Thirumoorthi","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The names represent the same entity with one name in Tamil script (திருமூர்த்தி) and the other in English transliteration (Thirumoorthi), which is an accepted alternate spelling.""}",180,56,31919
+15,அனுபல்லவி,Anupallavi,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: அனுபல்லவி
-Name B: Anupallavi",OSError,,,
-16,Mahendar,మహేందర్,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Anupallavi","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""Name A is the Tamil script representation of the name found in Name B, which is the English transliteration.""}",177,35,20948
+16,Mahendar,మహేందర్,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Mahendar
-Name B: మహేందర్",OSError,,,
-17,Kalai,काला,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: మహేందర్","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but written in different scripts (Latin vs. Telugu).""}",175,31,15168
+17,Kalai,काला,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Kalai
-Name B: काला",OSError,,,
-18,Draupadi,ద్రౌపది,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: काला","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Devanagari).""}",173,35,21844
+18,Draupadi,ద్రౌపది,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Draupadi
-Name B: ద్రౌపది",OSError,,,
-19,Geethi,गीथ,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ద్రౌపది","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only by script (Latin vs. Telugu).""}",177,33,21152
+19,Geethi,गीथ,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Geethi
-Name B: गीथ",OSError,,,
-20,ટૂંકા,Tuka,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: गीथ","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but differ in script (Latin vs. Devanagari).""}",174,32,21419
+20,ટૂંકા,Tuka,match,data/v6/test_akblind.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: ટૂંકા
-Name B: Tuka",OSError,,,
-21,Nika,నిక,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Tuka","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",176,18,15159
+21,Nika,నిక,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Nika
-Name B: నిక",OSError,,,
-22,Umangi,ઉમંગ,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: నిక","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but differ in script (Latin vs. Telugu).""}",172,30,18679
+22,Umangi,ઉમંગ,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Umangi
-Name B: ઉમંગ",OSError,,,
-23,Reet,ప్రీత్,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ઉમંગ","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only by script (Latin vs. Gujarati).""}",173,33,15390
+23,Reet,ప్రీత్,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Reet
-Name B: ప్రీత్",OSError,,,
-24,Susmita,সুমিতা,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ప్రీత్","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and spelling but differ in script (Latin vs. Telugu).""}",173,32,19085
+24,Susmita,সুমিতা,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Susmita
-Name B: সুমিতা",OSError,,,
-25,Vinny,विन्नी,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: সুমিতা","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but written in different scripts (Latin vs. Bengali).""}",175,31,18661
+25,Vinny,विन्नी,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Vinny
-Name B: विन्नी",OSError,,,
-26,Ghesha,ঘেঁষা,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: विन्नी","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and pronunciation, differing only in script (Latin vs. Devanagari).""}",173,35,21381
+26,Ghesha,ঘেঁষা,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Ghesha
-Name B: ঘেঁষা",OSError,,,
-27,Baalan,பாலன்,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ঘেঁষা","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Bengali).""}",176,33,21230
+27,Baalan,பாலன்,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Baalan
-Name B: பாலன்",OSError,,,
-28,Mahavir,మహావీర్,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: பாலன்","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Tamil).""}",173,32,17782
+28,Mahavir,మహావీర్,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Mahavir
-Name B: మహావీర్",OSError,,,
-29,धनी,Dhan,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: మహావీర్","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Telugu).""}",177,33,23143
+29,धनी,Dhan,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: धनी
-Name B: Dhan",OSError,,,
-30,Shlok,শ্লোক,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Dhan","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",172,18,16684
+30,Shlok,শ্লোক,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Shlok
-Name B: শ্লোক",OSError,,,
-31,ఉత్తమ్,Uttam,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: শ্লোক","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Bengali).""}",173,33,24029
+31,ఉత్తమ్,Uttam,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: ఉత్తమ్
-Name B: Uttam",OSError,,,
-32,கண,Ganai,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Uttam","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and spelling, differing only by script (Telugu vs. English).""}",174,33,19799
+32,கண,Ganai,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: கண
-Name B: Ganai",OSError,,,
-33,পুজিত,Punit,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Ganai","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",172,18,15936
+33,পুজিত,Punit,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: পুজিত
-Name B: Punit",OSError,,,
-34,Ashanta,అశాంతి,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Punit","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",174,18,14843
+34,Ashanta,అశాంతి,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Ashanta
-Name B: అశాంతి",OSError,,,
-35,लक्षमण,Lakshyan,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: అశాంతి","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Telugu).""}",175,33,18893
+35,लक्षमण,Lakshyan,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: लक्षमण
-Name B: Lakshyan",OSError,,,
-36,Jannat,जन्नत,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Lakshyan","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",175,18,10408
+36,Jannat,जन्नत,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Jannat
-Name B: जन्नत",OSError,,,
-37,ધીરા,Dhiru,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: जन्नत","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and spelling but differ in script (Latin vs. Devanagari).""}",174,34,14287
+37,ધીરા,Dhiru,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: ધીરા
-Name B: Dhiru",OSError,,,
-38,Aakarshak,આકર્ષણ,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Dhiru","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The names 'ધીરા' (Devanagari script) and 'Dhiru' (Latin script) represent the same name with a minor spelling variation common in transliteration.""}",175,52,21803
+38,Aakarshak,આકર્ષણ,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Aakarshak
-Name B: આકર્ષણ",OSError,,,
-39,Athvaitha,அத்வைத,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: આકર્ષણ","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure but written in different scripts (Latin vs. Gujarati).""}",177,33,14403
+39,Athvaitha,அத்வைத,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Athvaitha
-Name B: அத்வைத",OSError,,,
-40,આવ્યાં,Navya,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: அத்வைத","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Tamil).""}",176,32,14270
+40,આવ્યાં,Navya,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: આવ્યાં
-Name B: Navya",OSError,,,
-41,Raani,வாணி,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Navya","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",173,18,9521
+41,Raani,வாணி,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Raani
-Name B: வாணி",OSError,,,
-42,Bala,பாலு,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: வாணி","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and spelling but differ in script (Latin vs. Tamil).""}",172,31,14073
+42,Bala,பாலு,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Bala
-Name B: பாலு",OSError,,,
-43,मीता,Meetu,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: பாலு","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but written in different scripts (Latin vs. Tamil).""}",173,30,14977
+43,मीता,Meetu,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: मीता
-Name B: Meetu",OSError,,,
-44,शुभ्रा,Shubha,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Meetu","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""मीता and Meetu represent the same name in different scripts (Devanagari vs. Latin) and are accepted alternate spellings.""}",173,42,21666
+44,शुभ्रा,Shubha,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: शुभ्रा
-Name B: Shubha",OSError,,,
-45,सुदिप्ता,Sudipta,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Shubha","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only by script (Devanagari vs. Latin).""}",174,35,19158
+45,सुदिप्ता,Sudipta,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: सुदिप्ता
-Name B: Sudipta",OSError,,,
-46,Kalanidhi,கலாநிதி,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Sudipta","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""Name A is the Devanagari script representation of the same name as Name B in Latin script.""}",175,34,14571
+46,Kalanidhi,கலாநிதி,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Kalanidhi
-Name B: கலாநிதி",OSError,,,
-47,Akram,আকরাম,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: கலாநிதி","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only by script (Latin vs. Tamil).""}",178,32,14531
+47,Akram,আকরাম,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Akram
-Name B: আকরাম",OSError,,,
-48,Sardar,সরদার,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: আকরাম","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but differ in script (Latin vs. Bengali).""}",174,30,18277
+48,Sardar,সরদার,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Sardar
-Name B: সরদার",OSError,,,
-49,उपमन्यु,Upamanyu,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: সরদার","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Bengali).""}",173,33,14781
+49,उपमन्यु,Upamanyu,match,data/v6/test_akblind.jsonl,qwen_base,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: उपमन्यु
-Name B: Upamanyu",OSError,,,
-50,Pamini,दामिनी,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Upamanyu","{""decision"": ""SAME"", ""reason"": ""The names are identical ignoring case and script differences (Devanagari vs. Latin).""}",177,29,14686
+50,Pamini,दामिनी,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Pamini
-Name B: दामिनी",OSError,,,
-51,Kanchanamala,కాంచనమాల,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: दामिनी","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Devanagari).""}",174,35,26474
+51,Kanchanamala,కాంచనమాల,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Kanchanamala
-Name B: కాంచనమాల",OSError,,,
-52,Pankti,पंक्ति,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: కాంచనమాల","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Telugu).""}",177,33,20369
+52,Pankti,पंक्ति,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Pankti
-Name B: पंक्ति",OSError,,,
-53,Sajala,సరళ,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: पंक्ति","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Devanagari).""}",174,35,16931
+53,Sajala,సరళ,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Sajala
-Name B: సరళ",OSError,,,
-54,லீனா,Leeza,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: సరళ","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure but written in different scripts (Latin vs. Telugu).""}",173,33,18393
+54,லீனா,Leeza,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: லீனா
-Name B: Leeza",OSError,,,
-55,Priyanka,ప్రియాంక,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Leeza","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The names represent the same entity with different transliterations of the same phonetic sound (Leeza/Lina) from English to Tamil script.""}",175,42,18321
+55,Priyanka,ప్రియాంక,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Priyanka
-Name B: ప్రియాంక",OSError,,,
-56,માનસ,Manasi,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ప్రియాంక","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but written in different scripts (Latin vs. Telugu).""}",177,31,14678
+56,માનસ,Manasi,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: માનસ
-Name B: Manasi",OSError,,,
-57,साहा,Sanha,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Manasi","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The names 'માનસ' (Mānas) and 'Manasi' represent the same name in different scripts (Gujarati vs. Latin) and are accepted alternate spellings of the same given name.""}",173,59,31028
+57,साहा,Sanha,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: साहा
-Name B: Sanha",OSError,,,
-58,सुनीत,Suneet,match,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Sanha","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The names 'साहा' (Devanagari script) and 'Sanha' (Latin script) represent the same name with a script variant difference.""}",172,46,23277
+58,सुनीत,Suneet,match,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: सुनीत
-Name B: Suneet",OSError,,,
-59,Kajani,கசன்,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Suneet","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and spelling, differing only in script (Devanagari vs. Latin).""}",174,35,18399
+59,Kajani,கசன்,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Kajani
-Name B: கசன்",OSError,,,
-60,Hasini,हसीन,likely_reject,data/v6/test_akblind.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: கசன்","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning but written in different scripts (Latin vs. Tamil).""}",173,30,15208
+60,Hasini,हसीन,likely_reject,data/v6/test_akblind.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Hasini
-Name B: हसीन",OSError,,,
-61,M. VASUDEV KHANNA,Devyani Vasudev Khanna,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: हसीन","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and spelling but differ in script (Latin vs. Devanagari).""}",173,34,14484
+61,M. VASUDEV KHANNA,Devyani Vasudev Khanna,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: M. VASUDEV KHANNA
-Name B: Devyani Vasudev Khanna",OSError,,,
-62,"PHADKE, MADHURI MUKUND",Madhuri Mukund Phadke,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Devyani Vasudev Khanna","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",183,18,12371
+62,"PHADKE, MADHURI MUKUND",Madhuri Mukund Phadke,match,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: PHADKE, MADHURI MUKUND
-Name B: Madhuri Mukund Phadke",OSError,,,
-63,VINAYAK TANDON,Vinayak Tandel,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Madhuri Mukund Phadke","{""decision"": ""REORDERED"", ""reason"": ""The surname 'PHADKE' in Name A matches the surname 'Phadke' in Name B (ignoring case), and the given name 'MADHURI' matches 'Madhuri'. The middle name 'MUKUND' in Name A",185,64,29831
+63,VINAYAK TANDON,Vinayak Tandel,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: VINAYAK TANDON
-Name B: Vinayak Tandel",OSError,,,
-64,JAYANT GADGIL,Jayanti Gadgil,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Vinayak Tandel","{""decision"": ""DIFFERENT"", ""reason"": ""SURNAME_MISMATCH""}",179,17,14552
+64,JAYANT GADGIL,Jayanti Gadgil,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: JAYANT GADGIL
-Name B: Jayanti Gadgil",OSError,,,
-65,MADHURI TANDON,Madhuri Tandel,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Jayanti Gadgil","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",179,18,16563
+65,MADHURI TANDON,Madhuri Tandel,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: MADHURI TANDON
-Name B: Madhuri Tandel",OSError,,,
-66,FALGUNI DAMODAR TANDON,Falguni Damodar Tandon,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Madhuri Tandel","{""decision"": ""DIFFERENT"", ""reason"": ""SURNAME_MISMATCH""}",178,17,15773
+66,FALGUNI DAMODAR TANDON,Falguni Damodar Tandon,match,data/v5/test_docformat.jsonl,qwen_base,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: FALGUNI DAMODAR TANDON
-Name B: Falguni Damodar Tandon",OSError,,,
-67,RAJANI MUKUND GODBOLE,Rajani Sadashiv Godbole,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Falguni Damodar Tandon","{""decision"": ""SAME"", ""reason"": ""EXACT""}",185,13,14334
+67,RAJANI MUKUND GODBOLE,Rajani Sadashiv Godbole,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: RAJANI MUKUND GODBOLE
-Name B: Rajani Sadashiv Godbole",OSError,,,
-68,JAYANT TAMBE,Jayanti Tambe,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Rajani Sadashiv Godbole","{""decision"": ""SURNAME_MISMATCH"", ""reason"": ""Given name 'Rajani' matches, but surname 'Mukund Godbole' differs from 'Sadashiv Godbole'.""}",184,42,25148
+68,JAYANT TAMBE,Jayanti Tambe,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: JAYANT TAMBE
-Name B: Jayanti Tambe",OSError,,,
-69,Gautami Sathe,ગૌતમી સાઠે,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Jayanti Tambe","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",177,18,16025
+69,Gautami Sathe,ગૌતમી સાઠે,match,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Gautami Sathe
-Name B: ગૌતમી સાઠે",OSError,,,
-70,PARIMAL DAMODAR MITRA,Parimal Raghunath Mitra,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ગૌતમી સાઠે","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Gujarati).""}",182,33,20589
+70,PARIMAL DAMODAR MITRA,Parimal Raghunath Mitra,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: PARIMAL DAMODAR MITRA
-Name B: Parimal Raghunath Mitra",OSError,,,
-71,LALIT RANADE,Lalita Ranade,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Parimal Raghunath Mitra","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",182,18,15741
+71,LALIT RANADE,Lalita Ranade,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: LALIT RANADE
-Name B: Lalita Ranade",OSError,,,
-72,OMKAR GODBOLE,Onkar Godbole,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Lalita Ranade","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The first name differs only by the spelling of the given name ('LALIT' vs 'Lalita'), which is an accepted alternate spelling, while the surname remains identical.""}",178,50,26876
+72,OMKAR GODBOLE,Onkar Godbole,match,data/v5/test_docformat.jsonl,qwen_base,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: OMKAR GODBOLE
-Name B: Onkar Godbole",OSError,,,
-73,LALIT KARVE,Lalita Karve,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Onkar Godbole","{""decision"": ""SAME"", ""reason"": ""EXACT""}",178,13,14944
+73,LALIT KARVE,Lalita Karve,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: LALIT KARVE
-Name B: Lalita Karve",OSError,,,
-74,VAIDEHI BHIDE,Vaidehi Bhise,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Lalita Karve","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The first name 'LALIT' in Name A is a valid alternate spelling for 'Lalita' in Name B, while the surname 'Karve' remains identical.""}",177,50,26023
+74,VAIDEHI BHIDE,Vaidehi Bhise,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: VAIDEHI BHIDE
-Name B: Vaidehi Bhise",OSError,,,
-75,INDRAJIT PARANJAPE,Indrajit Paranjpe,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Vaidehi Bhise","{""decision"": ""SURNAME_MISMATCH"", ""reason"": ""Given name 'VAIDEHI' matches 'Vaidehi', but surname 'BHIDE' differs from 'Bhise'.""}",178,40,22558
+75,INDRAJIT PARANJAPE,Indrajit Paranjpe,match,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: INDRAJIT PARANJAPE
-Name B: Indrajit Paranjpe",OSError,,,
-76,HEMANT KHARE,Hemanth Khare,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Indrajit Paranjpe","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The given name matches exactly, and the surname 'ParanjaPE' and 'Paranjpe' are accepted alternate spellings of the same name.""}",182,45,23099
+76,HEMANT KHARE,Hemanth Khare,match,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: HEMANT KHARE
-Name B: Hemanth Khare",OSError,,,
-77,VAIDEHI S. GADGIL,Vaidehi Sadashiv Gadgil,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Hemanth Khare","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The given name 'HEMANT' and 'Hemanth' are accepted alternate spellings of the same name, while the surname 'KHARE' matches exactly.""}",178,48,24721
+77,VAIDEHI S. GADGIL,Vaidehi Sadashiv Gadgil,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: VAIDEHI S. GADGIL
-Name B: Vaidehi Sadashiv Gadgil",OSError,,,
-78,SANJANA WAGLE,Smt. Sanjana Grover,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Vaidehi Sadashiv Gadgil","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The surname 'GADGIL' and 'Gadgil' are accepted alternate spellings of the same name, while the given name 'VAIDEHI' and 'Vaidehi' match exactly ignoring case.""}",185,58,26112
+78,SANJANA WAGLE,Smt. Sanjana Grover,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: SANJANA WAGLE
-Name B: Smt. Sanjana Grover",OSError,,,
-79,KUMARI FALGUNI BAJAJ,Falguni Bajaj,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Smt. Sanjana Grover","{""decision"": ""DIFFERENT"", ""reason"": ""SURNAME_MISMATCH""}",181,17,12359
+79,KUMARI FALGUNI BAJAJ,Falguni Bajaj,match,data/v5/test_docformat.jsonl,qwen_base,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: KUMARI FALGUNI BAJAJ
-Name B: Falguni Bajaj",OSError,,,
-80,Omkar Sarkar,ఓమకార్ సరకార్,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Falguni Bajaj","{""decision"": ""NEEDS_PROOF"", ""reason"": ""MISSING_PART""}",183,18,14115
+80,Omkar Sarkar,ఓమకార్ సరకార్,match,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Omkar Sarkar
-Name B: ఓమకార్ సరకార్",OSError,,,
-81,DARSHAN MUKUND AHUJA,Darshan Damodar Ahuja,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: ఓమకార్ సరకార్","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (Latin vs. Telugu).""}",181,33,16851
+81,DARSHAN MUKUND AHUJA,Darshan Damodar Ahuja,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: DARSHAN MUKUND AHUJA
-Name B: Darshan Damodar Ahuja",OSError,,,
-82,UJJWAL PHADKE,Ujwal Phadke,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Darshan Damodar Ahuja","{""decision"": ""DIFFERENT"", ""reason"": ""MIDDLE_NAME_MISMATCH""}",183,18,14368
+82,UJJWAL PHADKE,Ujwal Phadke,match,data/v5/test_docformat.jsonl,qwen_base,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: UJJWAL PHADKE
-Name B: Ujwal Phadke",OSError,,,
-83,KUMARI Yashoda Wagle,Yashoda Wagle,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Ujwal Phadke","{""decision"": ""SAME"", ""reason"": ""EXACT""}",181,13,12941
+83,KUMARI Yashoda Wagle,Yashoda Wagle,match,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: KUMARI Yashoda Wagle
-Name B: Yashoda Wagle",OSError,,,
-84,PARIMAL TANDON,Parimal Tandel,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Yashoda Wagle","{""decision"": ""MISSING_PART"", ""reason"": ""Name B is missing the given name 'KUMARI Yashoda' present in Name A, leaving only the surname 'Wagle'.""}",181,41,24227
+84,PARIMAL TANDON,Parimal Tandel,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: PARIMAL TANDON
-Name B: Parimal Tandel",OSError,,,
-85,DARSHAN MUKUND GARG,Darshan Damodar Garg,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Parimal Tandel","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",177,18,12123
+85,DARSHAN MUKUND GARG,Darshan Damodar Garg,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: DARSHAN MUKUND GARG
-Name B: Darshan Damodar Garg",OSError,,,
-86,CHARULATA BHIDE,Charulata Bhise,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Darshan Damodar Garg","{""decision"": ""DIFFERENT"", ""reason"": ""MIDDLE_NAME_MISMATCH""}",182,18,16236
+86,CHARULATA BHIDE,Charulata Bhise,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: CHARULATA BHIDE
-Name B: Charulata Bhise",OSError,,,
-87,INDRAJIT VASUDEV TAMBE,Indrajit Raghunath Tambe,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Charulata Bhise","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The given name 'Charulata' matches exactly, but the surname 'Bhide' in Name A differs from 'Bhise' in Name B, which is a common accepted alternate spelling for the same surname.""}",178,59,33189
+87,INDRAJIT VASUDEV TAMBE,Indrajit Raghunath Tambe,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: INDRAJIT VASUDEV TAMBE
-Name B: Indrajit Raghunath Tambe",OSError,,,
-88,"GARG, ABHINAV VASUDEV",Abhinav Vasudev Garg,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Indrajit Raghunath Tambe","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",187,18,15537
+88,"GARG, ABHINAV VASUDEV",Abhinav Vasudev Garg,match,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: GARG, ABHINAV VASUDEV
-Name B: Abhinav Vasudev Garg",OSError,,,
-89,VINAYAK DAMODAR GARG,Vinayak Damodar Garg,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Abhinav Vasudev Garg","{""decision"": ""REORDERED"", ""reason"": ""The names contain the same components (Garg, Abhinav, Vasudev) but are arranged in different orders (Surname-Middle-First vs. First-Middle-Surname).""}",186,50,28548
+89,VINAYAK DAMODAR GARG,Vinayak Damodar Garg,match,data/v5/test_docformat.jsonl,qwen_base,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: VINAYAK DAMODAR GARG
-Name B: Vinayak Damodar Garg",OSError,,,
-90,DEVYANI RANADE,Devyani Vasudev Ranade,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Vinayak Damodar Garg","{""decision"": ""SAME"", ""reason"": ""EXACT""}",183,13,14332
+90,DEVYANI RANADE,Devyani Vasudev Ranade,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: DEVYANI RANADE
-Name B: Devyani Vasudev Ranade",OSError,,,
-91,VAIDEHI KHARE,SMT Vaidehi Khanna,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Devyani Vasudev Ranade","{""decision"": ""NEEDS_PROOF"", ""reason"": ""MISSING_PART""}",180,18,14844
+91,VAIDEHI KHARE,SMT Vaidehi Khanna,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: VAIDEHI KHARE
-Name B: SMT Vaidehi Khanna",OSError,,,
-92,Chinmay Chawla,చిన్మయ్ చావలా,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: SMT Vaidehi Khanna","{""decision"": ""DIFFERENT"", ""reason"": ""SURNAME_MISMATCH""}",180,17,15271
+92,Chinmay Chawla,చిన్మయ్ చావలా,match,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: Chinmay Chawla
-Name B: చిన్మయ్ చావలా",OSError,,,
-93,C. DAMODAR MITRA,Indrajit Damodar Mitra,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: చిన్మయ్ చావలా","{""decision"": ""SCRIPT_VARIANT"", ""reason"": ""The names are identical in meaning and structure, differing only in script (English vs. Telugu).""}",183,33,20580
+93,C. DAMODAR MITRA,Indrajit Damodar Mitra,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,unparsed,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: C. DAMODAR MITRA
-Name B: Indrajit Damodar Mitra",OSError,,,
-94,FALGUNI BAJAJ,SMT Falguni Godbole,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Indrajit Damodar Mitra","{""decision"": ""SPELLING_VARIANT"", ""reason"": ""The first name 'C.' in Name A is an initial that does not match the full given name 'Indrajit' in Name B, and the surname 'DAMODAR MITRA' matches 'Damodar Mitra' with only case differences,",181,64,34413
+94,FALGUNI BAJAJ,SMT Falguni Godbole,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: FALGUNI BAJAJ
-Name B: SMT Falguni Godbole",OSError,,,
-95,INDRAJIT MITRA,Indrajit Sadashiv Mitra,borderline,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: SMT Falguni Godbole","{""decision"": ""DIFFERENT"", ""reason"": ""SURNAME_MISMATCH""}",182,17,17170
+95,INDRAJIT MITRA,Indrajit Sadashiv Mitra,borderline,data/v5/test_docformat.jsonl,qwen_base,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: INDRAJIT MITRA
-Name B: Indrajit Sadashiv Mitra",OSError,,,
-96,K. DAMODAR WAGLE,Chinmay Damodar Wagle,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Indrajit Sadashiv Mitra","{""decision"": ""NEEDS_PROOF"", ""reason"": ""MISSING_PART""}",181,18,18425
+96,K. DAMODAR WAGLE,Chinmay Damodar Wagle,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: K. DAMODAR WAGLE
-Name B: Chinmay Damodar Wagle",OSError,,,
-97,CHINMAY DAMODAR TAMBE,Chinmay Damodar Tambe,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Chinmay Damodar Wagle","{""decision"": ""DIFFERENT"", ""reason"": ""GIVEN_NAME_MISMATCH""}",182,18,16523
+97,CHINMAY DAMODAR TAMBE,Chinmay Damodar Tambe,match,data/v5/test_docformat.jsonl,qwen_base,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: CHINMAY DAMODAR TAMBE
-Name B: Chinmay Damodar Tambe",OSError,,,
-98,VINAYAK VASUDEV BAJAJ,Vinayak Vasudev Bajaj,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Chinmay Damodar Tambe","{""decision"": ""SAME"", ""reason"": ""EXACT""}",183,13,14481
+98,VINAYAK VASUDEV BAJAJ,Vinayak Vasudev Bajaj,match,data/v5/test_docformat.jsonl,qwen_base,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: VINAYAK VASUDEV BAJAJ
-Name B: Vinayak Vasudev Bajaj",OSError,,,
-99,PARIMAL RAGHUNATH RANADE,Parimal Raghunath Ranade,match,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Vinayak Vasudev Bajaj","{""decision"": ""SAME"", ""reason"": ""EXACT""}",185,13,15736
+99,PARIMAL RAGHUNATH RANADE,Parimal Raghunath Ranade,match,data/v5/test_docformat.jsonl,qwen_base,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: PARIMAL RAGHUNATH RANADE
-Name B: Parimal Raghunath Ranade",OSError,,,
-100,ABHINAV MUKUND KHANNA,Abhinav Vasudev Khanna,likely_reject,data/v5/test_docformat.jsonl,qwen_base,ERROR,,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+Name B: Parimal Raghunath Ranade","{""decision"": ""SAME"", ""reason"": ""EXACT""}",186,13,15568
+100,ABHINAV MUKUND KHANNA,Abhinav Vasudev Khanna,likely_reject,data/v5/test_docformat.jsonl,qwen_base,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
 SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
 NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
 DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
 
 Name A: ABHINAV MUKUND KHANNA
-Name B: Abhinav Vasudev Khanna",OSError,,,
-1,Srinivasa,ஸ்ரீநிவாசன்,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-2,Lipa,தீபா,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-3,Divakar,திவாகர்,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-4,Rucha,ருசி,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-5,Udhai,ઉધઈ,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-6,Shobhna,શોભના,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-7,જીત,Heet,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-8,ঝঙ্কার,Jhankar,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-9,Rathini,রথীন,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-10,Karime,করিম,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-11,Anselm,আনসেল্ম,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-12,Vyaas,વ્યાસ,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-13,அசின்,Asin,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-14,திருமூர்த்தி,Thirumoorthi,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-15,அனுபல்லவி,Anupallavi,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-16,Mahendar,మహేందర్,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-17,Kalai,काला,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-18,Draupadi,ద్రౌపది,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-19,Geethi,गीथ,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-20,ટૂંકા,Tuka,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-21,Nika,నిక,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-22,Umangi,ઉમંગ,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-23,Reet,ప్రీత్,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-24,Susmita,সুমিতা,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-25,Vinny,विन्नी,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-26,Ghesha,ঘেঁষা,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-27,Baalan,பாலன்,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-28,Mahavir,మహావీర్,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-29,धनी,Dhan,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-30,Shlok,শ্লোক,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-31,ఉత్తమ్,Uttam,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-32,கண,Ganai,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-33,পুজিত,Punit,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-34,Ashanta,అశాంతి,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-35,लक्षमण,Lakshyan,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-36,Jannat,जन्नत,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-37,ધીરા,Dhiru,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-38,Aakarshak,આકર્ષણ,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-39,Athvaitha,அத்வைத,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-40,આવ્યાં,Navya,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-41,Raani,வாணி,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-42,Bala,பாலு,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-43,मीता,Meetu,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-44,शुभ्रा,Shubha,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-45,सुदिप्ता,Sudipta,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-46,Kalanidhi,கலாநிதி,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-47,Akram,আকরাম,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-48,Sardar,সরদার,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-49,उपमन्यु,Upamanyu,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-50,Pamini,दामिनी,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-51,Kanchanamala,కాంచనమాల,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-52,Pankti,पंक्ति,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-53,Sajala,సరళ,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-54,லீனா,Leeza,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-55,Priyanka,ప్రియాంక,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-56,માનસ,Manasi,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-57,साहा,Sanha,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-58,सुनीत,Suneet,match,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-59,Kajani,கசன்,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-60,Hasini,हसीन,likely_reject,data/v6/test_akblind.jsonl,irys,PENDING,,,,,,
-61,M. VASUDEV KHANNA,Devyani Vasudev Khanna,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-62,"PHADKE, MADHURI MUKUND",Madhuri Mukund Phadke,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-63,VINAYAK TANDON,Vinayak Tandel,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-64,JAYANT GADGIL,Jayanti Gadgil,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-65,MADHURI TANDON,Madhuri Tandel,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-66,FALGUNI DAMODAR TANDON,Falguni Damodar Tandon,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-67,RAJANI MUKUND GODBOLE,Rajani Sadashiv Godbole,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-68,JAYANT TAMBE,Jayanti Tambe,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-69,Gautami Sathe,ગૌતમી સાઠે,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-70,PARIMAL DAMODAR MITRA,Parimal Raghunath Mitra,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-71,LALIT RANADE,Lalita Ranade,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-72,OMKAR GODBOLE,Onkar Godbole,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-73,LALIT KARVE,Lalita Karve,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-74,VAIDEHI BHIDE,Vaidehi Bhise,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-75,INDRAJIT PARANJAPE,Indrajit Paranjpe,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-76,HEMANT KHARE,Hemanth Khare,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-77,VAIDEHI S. GADGIL,Vaidehi Sadashiv Gadgil,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-78,SANJANA WAGLE,Smt. Sanjana Grover,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-79,KUMARI FALGUNI BAJAJ,Falguni Bajaj,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-80,Omkar Sarkar,ఓమకార్ సరకార్,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-81,DARSHAN MUKUND AHUJA,Darshan Damodar Ahuja,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-82,UJJWAL PHADKE,Ujwal Phadke,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-83,KUMARI Yashoda Wagle,Yashoda Wagle,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-84,PARIMAL TANDON,Parimal Tandel,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-85,DARSHAN MUKUND GARG,Darshan Damodar Garg,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-86,CHARULATA BHIDE,Charulata Bhise,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-87,INDRAJIT VASUDEV TAMBE,Indrajit Raghunath Tambe,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-88,"GARG, ABHINAV VASUDEV",Abhinav Vasudev Garg,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-89,VINAYAK DAMODAR GARG,Vinayak Damodar Garg,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-90,DEVYANI RANADE,Devyani Vasudev Ranade,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-91,VAIDEHI KHARE,SMT Vaidehi Khanna,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-92,Chinmay Chawla,చిన్మయ్ చావలా,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-93,C. DAMODAR MITRA,Indrajit Damodar Mitra,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-94,FALGUNI BAJAJ,SMT Falguni Godbole,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-95,INDRAJIT MITRA,Indrajit Sadashiv Mitra,borderline,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-96,K. DAMODAR WAGLE,Chinmay Damodar Wagle,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-97,CHINMAY DAMODAR TAMBE,Chinmay Damodar Tambe,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-98,VINAYAK VASUDEV BAJAJ,Vinayak Vasudev Bajaj,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-99,PARIMAL RAGHUNATH RANADE,Parimal Raghunath Ranade,match,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
-100,ABHINAV MUKUND KHANNA,Abhinav Vasudev Khanna,likely_reject,data/v5/test_docformat.jsonl,irys,PENDING,,,,,,
+Name B: Abhinav Vasudev Khanna","{""decision"": ""DIFFERENT"", ""reason"": ""MIDDLE_NAME_MISMATCH""}",185,18,16422
+1,Srinivasa,ஸ்ரீநிவாசன்,likely_reject,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Srinivasa
+Name B: ஸ்ரீநிவாசன்","{""decision"": ""SAME""}",,,
+2,Lipa,தீபா,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Lipa
+Name B: தீபா","{""decision"": ""DIFFERENT""}",,,
+3,Divakar,திவாகர்,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Divakar
+Name B: திவாகர்","{""decision"": ""SAME""}",,,
+4,Rucha,ருசி,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Rucha
+Name B: ருசி","{""decision"": ""DIFFERENT""}",,,
+5,Udhai,ઉધઈ,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Udhai
+Name B: ઉધઈ","{""decision"": ""SAME""}",,,
+6,Shobhna,શોભના,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Shobhna
+Name B: શોભના","{""decision"": ""SAME""}",,,
+7,જીત,Heet,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: જીત
+Name B: Heet","{""decision"": ""DIFFERENT""}",,,
+8,ঝঙ্কার,Jhankar,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: ঝঙ্কার
+Name B: Jhankar","{""decision"": ""SAME""}",,,
+9,Rathini,রথীন,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Rathini
+Name B: রথীন","{""decision"": ""DIFFERENT""}",,,
+10,Karime,করিম,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Karime
+Name B: করিম","{""decision"": ""DIFFERENT""}",,,
+11,Anselm,আনসেল্ম,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Anselm
+Name B: আনসেল্ম","{""decision"": ""SAME""}",,,
+12,Vyaas,વ્યાસ,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Vyaas
+Name B: વ્યાસ","{""decision"": ""SAME""}",,,
+13,அசின்,Asin,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: அசின்
+Name B: Asin","{""decision"": ""SAME""}",,,
+14,திருமூர்த்தி,Thirumoorthi,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: திருமூர்த்தி
+Name B: Thirumoorthi","{""decision"": ""SAME""}",,,
+15,அனுபல்லவி,Anupallavi,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: அனுபல்லவி
+Name B: Anupallavi","{""decision"": ""SAME""}",,,
+16,Mahendar,మహేందర్,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Mahendar
+Name B: మహేందర్","{""decision"": ""SAME""}",,,
+17,Kalai,काला,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Kalai
+Name B: काला","{""decision"": ""DIFFERENT""}",,,
+18,Draupadi,ద్రౌపది,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Draupadi
+Name B: ద్రౌపది","{""decision"": ""SAME""}",,,
+19,Geethi,गीथ,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Geethi
+Name B: गीथ","{""decision"": ""DIFFERENT""}",,,
+20,ટૂંકા,Tuka,match,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: ટૂંકા
+Name B: Tuka","{""decision"": ""DIFFERENT""}",,,
+21,Nika,నిక,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Nika
+Name B: నిక","{""decision"": ""SAME""}",,,
+22,Umangi,ઉમંગ,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Umangi
+Name B: ઉમંગ","{""decision"": ""DIFFERENT""}",,,
+23,Reet,ప్రీత్,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Reet
+Name B: ప్రీత్","{""decision"": ""DIFFERENT""}",,,
+24,Susmita,সুমিতা,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Susmita
+Name B: সুমিতা","{""decision"": ""DIFFERENT""}",,,
+25,Vinny,विन्नी,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Vinny
+Name B: विन्नी","{""decision"": ""SAME""}",,,
+26,Ghesha,ঘেঁষা,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Ghesha
+Name B: ঘেঁষা","{""decision"": ""SAME""}",,,
+27,Baalan,பாலன்,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Baalan
+Name B: பாலன்","{""decision"": ""SAME""}",,,
+28,Mahavir,మహావీర్,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Mahavir
+Name B: మహావీర్","{""decision"": ""SAME""}",,,
+29,धनी,Dhan,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: धनी
+Name B: Dhan","{""decision"": ""DIFFERENT""}",,,
+30,Shlok,শ্লোক,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Shlok
+Name B: শ্লোক","{""decision"": ""SAME""}",,,
+31,ఉత్తమ్,Uttam,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: ఉత్తమ్
+Name B: Uttam","{""decision"": ""SAME""}",,,
+32,கண,Ganai,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: கண
+Name B: Ganai","{""decision"": ""DIFFERENT""}",,,
+33,পুজিত,Punit,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: পুজিত
+Name B: Punit","{""decision"": ""DIFFERENT""}",,,
+34,Ashanta,అశాంతి,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Ashanta
+Name B: అశాంతి","{""decision"": ""DIFFERENT""}",,,
+35,लक्षमण,Lakshyan,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: लक्षमण
+Name B: Lakshyan","{""decision"": ""DIFFERENT""}",,,
+36,Jannat,जन्नत,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Jannat
+Name B: जन्नत","{""decision"": ""SAME""}",,,
+37,ધીરા,Dhiru,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: ધીરા
+Name B: Dhiru","{""decision"": ""DIFFERENT""}",,,
+38,Aakarshak,આકર્ષણ,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Aakarshak
+Name B: આકર્ષણ","{""decision"": ""DIFFERENT""}",,,
+39,Athvaitha,அத்வைத,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Athvaitha
+Name B: அத்வைத","{""decision"": ""SAME""}",,,
+40,આવ્યાં,Navya,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: આવ્યાં
+Name B: Navya","{""decision"": ""DIFFERENT""}",,,
+41,Raani,வாணி,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Raani
+Name B: வாணி","{""decision"": ""DIFFERENT""}",,,
+42,Bala,பாலு,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Bala
+Name B: பாலு","{""decision"": ""DIFFERENT""}",,,
+43,मीता,Meetu,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: मीता
+Name B: Meetu","{""decision"": ""DIFFERENT""}",,,
+44,शुभ्रा,Shubha,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: शुभ्रा
+Name B: Shubha","{""decision"": ""DIFFERENT""}",,,
+45,सुदिप्ता,Sudipta,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: सुदिप्ता
+Name B: Sudipta","{""decision"": ""SAME""}",,,
+46,Kalanidhi,கலாநிதி,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Kalanidhi
+Name B: கலாநிதி","{""decision"": ""SAME""}",,,
+47,Akram,আকরাম,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Akram
+Name B: আকরাম","{""decision"": ""SAME""}",,,
+48,Sardar,সরদার,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Sardar
+Name B: সরদার","{""decision"": ""SAME""}",,,
+49,उपमन्यु,Upamanyu,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: उपमन्यु
+Name B: Upamanyu","{""decision"": ""SAME""}",,,
+50,Pamini,दामिनी,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Pamini
+Name B: दामिनी","{""decision"": ""DIFFERENT""}",,,
+51,Kanchanamala,కాంచనమాల,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Kanchanamala
+Name B: కాంచనమాల","{""decision"": ""SAME""}",,,
+52,Pankti,पंक्ति,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Pankti
+Name B: पंक्ति","{""decision"": ""SAME""}",,,
+53,Sajala,సరళ,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Sajala
+Name B: సరళ","{""decision"": ""DIFFERENT""}",,,
+54,லீனா,Leeza,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: லீனா
+Name B: Leeza","{""decision"": ""DIFFERENT""}",,,
+55,Priyanka,ప్రియాంక,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Priyanka
+Name B: ప్రియాంక","{""decision"": ""SAME""}",,,
+56,માનસ,Manasi,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: માનસ
+Name B: Manasi","{""decision"": ""DIFFERENT""}",,,
+57,साहा,Sanha,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: साहा
+Name B: Sanha","{""decision"": ""DIFFERENT""}",,,
+58,सुनीत,Suneet,match,data/v6/test_akblind.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: सुनीत
+Name B: Suneet","{""decision"": ""SAME""}",,,
+59,Kajani,கசன்,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Kajani
+Name B: கசன்","{""decision"": ""DIFFERENT""}",,,
+60,Hasini,हसीन,likely_reject,data/v6/test_akblind.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Hasini
+Name B: हसीन","{""decision"": ""DIFFERENT""}",,,
+61,M. VASUDEV KHANNA,Devyani Vasudev Khanna,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: M. VASUDEV KHANNA
+Name B: Devyani Vasudev Khanna","{""decision"": ""DIFFERENT""}",,,
+62,"PHADKE, MADHURI MUKUND",Madhuri Mukund Phadke,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: PHADKE, MADHURI MUKUND
+Name B: Madhuri Mukund Phadke","{""decision"": ""SAME""}",,,
+63,VINAYAK TANDON,Vinayak Tandel,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: VINAYAK TANDON
+Name B: Vinayak Tandel","{""decision"": ""NEEDS_PROOF""}",,,
+64,JAYANT GADGIL,Jayanti Gadgil,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: JAYANT GADGIL
+Name B: Jayanti Gadgil","{""decision"": ""DIFFERENT""}",,,
+65,MADHURI TANDON,Madhuri Tandel,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: MADHURI TANDON
+Name B: Madhuri Tandel","{""decision"": ""NEEDS_PROOF""}",,,
+66,FALGUNI DAMODAR TANDON,Falguni Damodar Tandon,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: FALGUNI DAMODAR TANDON
+Name B: Falguni Damodar Tandon","{""decision"": ""SAME""}",,,
+67,RAJANI MUKUND GODBOLE,Rajani Sadashiv Godbole,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: RAJANI MUKUND GODBOLE
+Name B: Rajani Sadashiv Godbole","{""decision"": ""DIFFERENT""}",,,
+68,JAYANT TAMBE,Jayanti Tambe,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: JAYANT TAMBE
+Name B: Jayanti Tambe","{""decision"": ""DIFFERENT""}",,,
+69,Gautami Sathe,ગૌતમી સાઠે,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Gautami Sathe
+Name B: ગૌતમી સાઠે","{""decision"": ""SAME""}",,,
+70,PARIMAL DAMODAR MITRA,Parimal Raghunath Mitra,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: PARIMAL DAMODAR MITRA
+Name B: Parimal Raghunath Mitra","{""decision"": ""DIFFERENT""}",,,
+71,LALIT RANADE,Lalita Ranade,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: LALIT RANADE
+Name B: Lalita Ranade","{""decision"": ""DIFFERENT""}",,,
+72,OMKAR GODBOLE,Onkar Godbole,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: OMKAR GODBOLE
+Name B: Onkar Godbole","{""decision"": ""SAME""}",,,
+73,LALIT KARVE,Lalita Karve,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: LALIT KARVE
+Name B: Lalita Karve","{""decision"": ""DIFFERENT""}",,,
+74,VAIDEHI BHIDE,Vaidehi Bhise,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: VAIDEHI BHIDE
+Name B: Vaidehi Bhise","{""decision"": ""NEEDS_PROOF""}",,,
+75,INDRAJIT PARANJAPE,Indrajit Paranjpe,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: INDRAJIT PARANJAPE
+Name B: Indrajit Paranjpe","{""decision"": ""SAME""}",,,
+76,HEMANT KHARE,Hemanth Khare,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: HEMANT KHARE
+Name B: Hemanth Khare","{""decision"": ""SAME""}",,,
+77,VAIDEHI S. GADGIL,Vaidehi Sadashiv Gadgil,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: VAIDEHI S. GADGIL
+Name B: Vaidehi Sadashiv Gadgil","{""decision"": ""NEEDS_PROOF""}",,,
+78,SANJANA WAGLE,Smt. Sanjana Grover,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: SANJANA WAGLE
+Name B: Smt. Sanjana Grover","{""decision"": ""NEEDS_PROOF""}",,,
+79,KUMARI FALGUNI BAJAJ,Falguni Bajaj,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: KUMARI FALGUNI BAJAJ
+Name B: Falguni Bajaj","{""decision"": ""SAME""}",,,
+80,Omkar Sarkar,ఓమకార్ సరకార్,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Omkar Sarkar
+Name B: ఓమకార్ సరకార్","{""decision"": ""SAME""}",,,
+81,DARSHAN MUKUND AHUJA,Darshan Damodar Ahuja,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: DARSHAN MUKUND AHUJA
+Name B: Darshan Damodar Ahuja","{""decision"": ""DIFFERENT""}",,,
+82,UJJWAL PHADKE,Ujwal Phadke,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: UJJWAL PHADKE
+Name B: Ujwal Phadke","{""decision"": ""SAME""}",,,
+83,KUMARI Yashoda Wagle,Yashoda Wagle,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: KUMARI Yashoda Wagle
+Name B: Yashoda Wagle","{""decision"": ""SAME""}",,,
+84,PARIMAL TANDON,Parimal Tandel,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: PARIMAL TANDON
+Name B: Parimal Tandel","{""decision"": ""NEEDS_PROOF""}",,,
+85,DARSHAN MUKUND GARG,Darshan Damodar Garg,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: DARSHAN MUKUND GARG
+Name B: Darshan Damodar Garg","{""decision"": ""DIFFERENT""}",,,
+86,CHARULATA BHIDE,Charulata Bhise,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: CHARULATA BHIDE
+Name B: Charulata Bhise","{""decision"": ""NEEDS_PROOF""}",,,
+87,INDRAJIT VASUDEV TAMBE,Indrajit Raghunath Tambe,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: INDRAJIT VASUDEV TAMBE
+Name B: Indrajit Raghunath Tambe","{""decision"": ""DIFFERENT""}",,,
+88,"GARG, ABHINAV VASUDEV",Abhinav Vasudev Garg,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: GARG, ABHINAV VASUDEV
+Name B: Abhinav Vasudev Garg","{""decision"": ""SAME""}",,,
+89,VINAYAK DAMODAR GARG,Vinayak Damodar Garg,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: VINAYAK DAMODAR GARG
+Name B: Vinayak Damodar Garg","{""decision"": ""SAME""}",,,
+90,DEVYANI RANADE,Devyani Vasudev Ranade,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: DEVYANI RANADE
+Name B: Devyani Vasudev Ranade","{""decision"": ""NEEDS_PROOF""}",,,
+91,VAIDEHI KHARE,SMT Vaidehi Khanna,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: VAIDEHI KHARE
+Name B: SMT Vaidehi Khanna","{""decision"": ""NEEDS_PROOF""}",,,
+92,Chinmay Chawla,చిన్మయ్ చావలా,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: Chinmay Chawla
+Name B: చిన్మయ్ చావలా","{""decision"": ""SAME""}",,,
+93,C. DAMODAR MITRA,Indrajit Damodar Mitra,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: C. DAMODAR MITRA
+Name B: Indrajit Damodar Mitra","{""decision"": ""DIFFERENT""}",,,
+94,FALGUNI BAJAJ,SMT Falguni Godbole,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: FALGUNI BAJAJ
+Name B: SMT Falguni Godbole","{""decision"": ""NEEDS_PROOF""}",,,
+95,INDRAJIT MITRA,Indrajit Sadashiv Mitra,borderline,data/v5/test_docformat.jsonl,irys,OK,borderline,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: INDRAJIT MITRA
+Name B: Indrajit Sadashiv Mitra","{""decision"": ""NEEDS_PROOF""}",,,
+96,K. DAMODAR WAGLE,Chinmay Damodar Wagle,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: K. DAMODAR WAGLE
+Name B: Chinmay Damodar Wagle","{""decision"": ""DIFFERENT""}",,,
+97,CHINMAY DAMODAR TAMBE,Chinmay Damodar Tambe,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: CHINMAY DAMODAR TAMBE
+Name B: Chinmay Damodar Tambe","{""decision"": ""SAME""}",,,
+98,VINAYAK VASUDEV BAJAJ,Vinayak Vasudev Bajaj,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: VINAYAK VASUDEV BAJAJ
+Name B: Vinayak Vasudev Bajaj","{""decision"": ""SAME""}",,,
+99,PARIMAL RAGHUNATH RANADE,Parimal Raghunath Ranade,match,data/v5/test_docformat.jsonl,irys,OK,match,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: PARIMAL RAGHUNATH RANADE
+Name B: Parimal Raghunath Ranade","{""decision"": ""SAME""}",,,
+100,ABHINAV MUKUND KHANNA,Abhinav Vasudev Khanna,likely_reject,data/v5/test_docformat.jsonl,irys,OK,likely_reject,"You verify names for Indian KYC. Compare the two names and reply with JSON only: {""decision"": D, ""reason"": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Name A: ABHINAV MUKUND KHANNA
+Name B: Abhinav Vasudev Khanna","{""decision"": ""DIFFERENT""}",,,
 1,Srinivasa,ஸ்ரீநிவாசன்,likely_reject,data/v6/test_akblind.jsonl,claude,PENDING,,,,,,
 2,Lipa,தீபா,likely_reject,data/v6/test_akblind.jsonl,claude,PENDING,,,,,,
 3,Divakar,திவாகர்,match,data/v6/test_akblind.jsonl,claude,PENDING,,,,,,
