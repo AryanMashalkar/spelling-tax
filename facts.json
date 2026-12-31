@@ -1,0 +1,15 @@
+{
+  "tests": {"total": 40, "passing": 40, "command": "python3 -m unittest -q"},
+  "routes": ["GET /", "GET /api/health", "GET /api/stats", "GET /bench/results.json", "POST /api/check", "POST /api/tokens", "POST /api/flag"],
+  "env_vars": {"required": [], "model": ["MODEL_URL or HF_ENDPOINT", "HF_TOKEN", "MODEL_NAME", "MODEL_LABEL", "MODEL_TIMEOUT"],
+    "counter": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "DATA_DIR"], "server": ["HOST", "PORT", "TRUST_PROXY", "RATE_LIMIT", "CORS_ORIGIN"],
+    "benchmark_only": ["BASE_URL", "BASE_MODEL", "IRYS_URL", "IRYS_API_KEY", "IRYS_MODEL", "ANTHROPIC_API_KEY", "CLAUDE_MODEL", "OPENAI_API_KEY", "OPENAI_MODEL", "KYC_REPO", "BENCH_TIMEOUT"]},
+  "deploy_hf_space": [
+    "huggingface.co/new-space: choose SDK Docker, blank template, public",
+    "git clone https://huggingface.co/spaces/<you>/spelling-tax",
+    "copy the contents of this folder into the clone",
+    "git add -A && git commit -m 'Spelling Tax' && git push (password = a write token)",
+    "open https://<you>-spelling-tax.hf.space and check /api/health"
+  ],
+  "limits": ["free Space runs rules-only unless MODEL_URL or HF_ENDPOINT points at a running v6 server", "without Upstash the counter and flags reset when the Space restarts"]
+}

@@ -1,0 +1,297 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111c46">
+<title>The Spelling Tax</title>
+<style>
+__FONTS__
+:root{--ink:#111c46;--deep:#0a1130;--cream:#f6ecd6;--soft:#c3c6e6;--red:#ff6240;--green:#45e0a0;--amber:#ffc043;--disp:"Rozha",Georgia,serif;--body:ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{overflow-x:clip}
+body{font:16px/1.55 var(--body);color:var(--cream);background:radial-gradient(120% 80% at 75% 20%,#233578,var(--ink) 45%,var(--deep)) fixed;min-height:100vh;overflow-x:hidden}
+::selection{background:var(--red);color:var(--deep)}
+#sky{position:fixed;inset:0;perspective:700px;pointer-events:none;overflow:hidden;opacity:.2}
+#sky i{position:absolute;font:normal 2rem/1.6em var(--disp);width:1.6em;text-align:center;background:var(--cream);color:var(--ink);border-radius:6px;box-shadow:.3em .35em .5em #0006;animation:drift var(--d) linear var(--w) infinite}
+@keyframes drift{from{transform:translate3d(0,110vh,var(--z)) rotate3d(1,1,.3,0turn)}to{transform:translate3d(0,-20vh,var(--z)) rotate3d(1,1,.3,1turn)}}
+main{grid-template-columns:minmax(0,1fr);position:relative;max-width:74rem;margin:auto;padding:clamp(1rem,4vw,3rem);display:grid;gap:1.5rem 3rem;grid-template-areas:"head" "tray" "form" "out" "eg"}#right{display:contents}
+@media(min-width:60rem){main{grid-template-columns:5fr 6fr;grid-template-areas:"head right" "form right" "eg right";grid-template-rows:auto auto 1fr;align-content:start;padding-block:2rem;gap:1.25rem 3rem}#right{display:flex;flex-direction:column;gap:.75rem;grid-area:right;min-width:0}h1{font-size:clamp(2.8rem,5vw,3.8rem)}#out{text-align:center}#out .note,#out ul{margin-inline:auto}}
+header{grid-area:head}h1{font:400 clamp(2.8rem,6vw,4.4rem)/.98 var(--disp);text-wrap:balance}
+header p{margin-top:1rem;color:var(--soft);max-width:34ch;font-size:1.1rem}
+#stage{grid-area:tray;min-height:19rem;padding:1.5rem 0;position:relative;perspective:800px;display:grid;place-items:center;align-self:start;min-width:0}
+#tray{width:100%;transform-style:preserve-3d;display:grid;gap:max(1.5rem,calc(var(--s,3rem)*1.1));position:relative;padding:0 calc(var(--s,3rem)*.9);transform:rotateX(var(--rx,-18deg)) rotateY(var(--ry,-14deg));transition:transform .15s linear}
+#bed{position:absolute;inset:calc(var(--s)*-.75) 0;transform-style:preserve-3d;transform:translateZ(-3px);border:9px solid #8a5a2e;border-color:#c08a50 #7a4c25 #56331a #9a6a39;border-radius:8px;background:repeating-linear-gradient(90deg,#0000 0 22px,#ffffff0a 22px 23px),radial-gradient(90% 90% at 25% 0,#5d6794,#252d52 55%,#141a35);box-shadow:0 2.5rem 3rem #000a}
+#bed:before{content:"";position:absolute;left:-9px;right:-9px;top:-9px;height:1.4rem;background:linear-gradient(#56331a,#e0ac6c);transform-origin:top;transform:rotateX(-90deg)}
+#rb{--dir:-1}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--s)*.5) calc(var(--s)*.18);transform-style:preserve-3d}
+.w{flex-wrap:wrap;justify-content:center;max-width:100%;display:flex;gap:calc(var(--s)*.18);transform-style:preserve-3d;margin:0 calc(var(--s)*.14)}
+.b{--z:calc(var(--s)*.62);--face:var(--cream);--edge:#b99f6c;--side:#8d7547;width:var(--s);height:calc(var(--s)*1.15);position:relative;transform-style:preserve-3d;transform:translateZ(0);transition:transform .7s cubic-bezier(.16,1,.3,1) var(--t,0s);animation:fall .9s cubic-bezier(.16,1,.3,1) var(--t,0s) both,wave 7s ease-in-out calc(2.5s + var(--i,0)*.08s) infinite}
+.b.kept{animation:wave 7s ease-in-out calc(1s + var(--i,0)*.08s) infinite}.b:hover{scale:1.15}
+@keyframes wave{0%,14%,100%{translate:0 0;rotate:0deg}7%{translate:0 -12px;rotate:7deg}}
+@keyframes bob{50%{translate:0 calc(var(--dir,1)*7px)}}
+.b span,.b i,.b u,.b:before,.b:after{content:"";position:absolute;transition:background .4s}
+.b u{inset:0;box-shadow:calc(var(--s)*.3) calc(var(--s)*.45) calc(var(--s)*.3) #000c;background:#000a}
+.b i{top:0;left:0;height:100%;width:var(--z);background:linear-gradient(#0000,#0004) var(--edge);transform-origin:left;transform:translateZ(var(--z)) rotateY(90deg)}
+.b span{inset:0;display:grid;place-items:center;font:400 calc(var(--s)*.68)/1 var(--disp);color:var(--ink);background:linear-gradient(150deg,#fff9,#fff0 45%,#5a3a0a40) var(--face);box-shadow:inset 1px 1px #fff,inset -2px -2px #0003;border-radius:2px;transform:translateZ(var(--z))}
+.b:before{left:0;top:0;width:100%;height:var(--z);background:linear-gradient(#0003,#fff5) var(--edge);transform-origin:top;transform:translateZ(var(--z)) rotateX(-90deg)}
+.b:after{top:0;right:0;height:100%;width:var(--z);background:linear-gradient(#0000,#0006) var(--side);transform-origin:right;transform:translateZ(var(--z)) rotateY(-90deg)}
+@keyframes fall{from{opacity:0;transform:translate3d(0,-14rem,16rem) rotateX(220deg) rotateZ(40deg)}}
+.b.off{--face:var(--red);--edge:#c43c1f;--side:#8f2812;transform:translateZ(calc(var(--s)*.34)) translateY(calc(var(--dir,1)*var(--s)*.03)) rotateX(calc(var(--dir,1)*-24deg))}
+.b.off u{display:none}
+.b.same{--face:#e9fff4;--edge:#62b992;--side:#3f8a69}
+#r.on{display:inline-block;margin:1.1rem .5rem .7rem;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.05;padding:.2em .7em;border:6px double;border-radius:14px;background:#0a1130ee;box-shadow:0 1rem 2rem #0009;transform:rotate(-5deg);animation:slam .4s cubic-bezier(.16,1,.3,1) .5s both}
+#l,#c{animation:in .3s .5s both}@keyframes in{from{opacity:0}}
+#r small{display:block;font:600 .8rem var(--body)}
+@keyframes slam{0%{opacity:0;transform:scale(1.25) rotate(-9deg)}1%{opacity:1}40%{transform:scale(.93) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-5deg)}}
+#stage{touch-action:pan-y;cursor:grab;user-select:none}#stage:active{cursor:grabbing}
+#hint{position:absolute;top:-1.4rem;right:0;font-size:.8rem;color:var(--soft);opacity:.7}
+#verdict{position:relative;text-align:center}#fx{position:absolute;left:50%;top:3.6rem;perspective:600px;pointer-events:none;z-index:2}
+#fx i{position:absolute;width:12px;height:14px;margin:-7px -6px;background:currentColor;border-radius:2px;opacity:0}
+#tool{position:absolute;left:-60px;bottom:0;width:120px;transform-style:preserve-3d;animation:press 1.2s both;filter:drop-shadow(0 14px 12px #0009)}
+#tool b{display:block;margin:auto;background:linear-gradient(90deg,#5e3a1c,#d49a5c 35%,#8a5a2e 70%,#4a2c14)}
+#tool b:nth-child(1){width:66px;height:52px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#f0c48a,#8a5a2e 55%,#3d240f)}
+#tool b:nth-child(2){width:30px;height:46px;margin-top:-6px}
+#tool b:nth-child(3){width:120px;height:30px;border-radius:12px 12px 4px 4px}
+#tool b:nth-child(4){width:112px;height:10px;background:#93290f;border-radius:0 0 5px 5px}
+@keyframes press{0%{opacity:0;transform:translateY(-22rem) rotateX(-35deg) rotateZ(30deg)}22%{opacity:1;transform:translateY(-9rem) rotateX(-20deg) rotateZ(-4deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}43%,52%{opacity:1;transform:translateY(0) rotateZ(-9deg)}100%{opacity:0;transform:translateY(-18rem) rotateX(30deg) rotateZ(20deg)}}
+.match{color:var(--green)}.borderline{color:var(--amber)}.likely_reject{color:var(--red)}
+.shake{animation:shake .35s .5s}@keyframes shake{25%{translate:-7px 3px}50%{translate:6px -3px}75%{translate:-3px 1px}}
+form{grid-area:form;display:grid;gap:.8rem;align-content:start}
+label{display:grid;gap:.3rem;font-weight:600}
+input{font:1.25rem var(--body);width:100%;padding:.75rem .9rem;color:var(--cream);background:#0a1130cc;border:2px solid #5a69ad;border-radius:10px;caret-color:var(--red)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+#go{font:400 1.6rem var(--disp);padding:.65rem;border:0;border-radius:10px;background:var(--red);color:var(--deep);box-shadow:0 7px 0 #93290f,0 14px 22px #0007;margin-bottom:.5rem;transition:transform .12s,box-shadow .12s}
+#go:hover{filter:brightness(1.1)}#go:active{transform:translateY(5px);box-shadow:0 2px 0 #93290f,0 6px 12px #0007}#go[aria-disabled="true"]{opacity:.6;cursor:wait}
+#eg{display:flex;flex-wrap:wrap;gap:.5rem}#eg button{background:none;color:var(--soft);border:1px solid #5a69ad;border-radius:99px;padding:.35rem .8rem;font-size:.9rem}#eg button:hover{color:var(--cream);border-color:var(--cream)}
+#out{grid-area:out}h2{font:400 1.6rem var(--disp);text-wrap:balance}ul{list-style:none;padding:0;max-width:30rem;overflow-wrap:anywhere}#l li{margin-top:.3rem}
+#c li{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:.5rem;background:#5a69ad;border:1px solid #5a69ad;border-radius:10px;overflow:hidden;text-align:center}#c li>*{background:#0a1130;padding:.25rem .6rem;min-width:0}#c small{grid-column:1/-1;color:var(--soft);font-size:.78rem}#c b{font-size:1.15rem}#c .none{color:var(--soft);font:italic .9rem/2 var(--body)}
+#c{display:flex;flex-wrap:wrap;gap:0 .5rem}#c li{flex:1 1 12rem;align-content:start}
+#eg{grid-area:eg;align-content:start}.b.wide{width:calc(var(--s)*2.6)}.b.wide span{font-size:calc(var(--s)*.4)}
+#engine{display:inline-block;margin:.4rem 0;padding:.1rem .7rem;border:1px solid #5a69ad;border-radius:99px;font-size:.8rem}#engine:empty{display:none}
+#tax{font-size:.9rem;margin-top:.6rem}#card,#flag button{margin-top:.6rem;padding:.4rem 1rem;border-radius:99px;border:1px solid var(--cream);background:none;color:var(--cream)}
+#more{position:relative;max-width:74rem;margin:auto;padding:0 clamp(1rem,4vw,3rem) 3rem;display:grid;gap:.8rem}
+summary{cursor:pointer;font:400 1.4rem var(--disp)}#flag{display:grid;gap:.5rem;max-width:30rem;margin-top:.5rem}#filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0;align-items:center}
+#filters input:not([type=checkbox]){width:14rem;font-size:1rem;padding:.4rem}#filters label{display:flex;gap:.3rem}select{font:inherit;background:var(--deep);color:var(--cream);border-radius:8px}
+.scroll{overflow-x:auto;max-height:24rem;overflow-y:auto}table{border-collapse:collapse;font-size:.85rem;width:100%}td,th{border-bottom:1px solid #5a69ad66;padding:.3rem .6rem;text-align:left}
+.note{margin-top:1rem;font-size:.88rem;color:var(--soft);max-width:60ch}
+@media(min-width:60rem){#stage{min-height:min(25rem,48vh);padding:.5rem 0}#out .note{margin-top:.75rem}}
+.away,.away *{animation-play-state:paused!important}
+@media(max-width:37.5rem){main{gap:.8rem;padding-block:.75rem}h1{font-size:2.3rem}header p{font-size:.92rem;line-height:1.4;margin-top:.3rem}#stage{min-height:13.5rem;height:13.5rem;align-content:center;padding:.9rem 0}form{gap:.5rem}input{font-size:1.1rem;padding:.45rem .7rem}label{gap:.15rem}#go{font-size:1.35rem;padding:.45rem}#hint{display:none}#r.on{margin-block:.5rem}}
+@media(min-width:110rem) and (min-height:60rem){html{font-size:125%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#sky,#hint{display:none}#stage{cursor:auto}}
+</style>
+<div id="sky" aria-hidden="true"></div>
+<main>
+<header><h1>The Spelling Tax</h1><p>One letter off between your PAN, Aadhaar and EPF can stall a claim. Set both spellings in type and see where they part.</p></header>
+<div id="right">
+<div id="stage" aria-hidden="true"><div id="tray"><div id="bed"></div><div class="row" id="ra"></div><div class="row" id="rb"></div></div><p id="hint">Drag to spin</p></div>
+<section id="out"><div id="verdict"><div aria-live="polite"><h2 id="r"></h2><p id="engine"></p><ul id="l"></ul><ul id="c"></ul></div><div id="fx"></div></div>
+<p id="tax"></p><button type="button" id="card" hidden>Download share card</button>
+<p class="note"><b>Not official.</b> Informational only, not a PAN, Aadhaar or EPFO decision. Names you check are not logged or stored; only pairs you choose to flag are saved. Never enter real ID numbers. If a model is configured, both names are sent to it.</p></section>
+</div>
+<form id="f">
+<label>Name on one document<input id="a" required maxlength="100" autocomplete="off" spellcheck="false" placeholder="Laxmi Devi"></label>
+<label>Name on the other<input id="b" required maxlength="100" autocomplete="off" spellcheck="false" placeholder="Lakshmi Devi"></label>
+<button id="go">Check the spellings</button>
+</form>
+<div id="eg"></div>
+</main>
+<section id="more">
+<p id="count"></p>
+<details><summary>Flag a tricky name pair</summary>
+<form id="flag"><p>This pair is saved for review. Use made-up or consented names, and never enter ID numbers.</p>
+<input id="fa" required maxlength="100" placeholder="First name" aria-label="First name" autocomplete="off">
+<input id="fb" required maxlength="100" placeholder="Second name" aria-label="Second name" autocomplete="off">
+<input id="fn" maxlength="200" placeholder="What is tricky? (optional)" aria-label="Note" autocomplete="off">
+<button>Send flag</button><p id="fm" role="status"></p></form></details>
+<details id="bench"><summary>Benchmark results</summary>
+<div class="scroll"><table id="sum"></table></div>
+<div id="filters"><select id="bm" aria-label="Model"></select><input id="bq" placeholder="Search names" aria-label="Search names"><label><input type="checkbox" id="be"> Errors only</label></div>
+<div class="scroll"><table id="rows"></table></div><p id="bn"></p></details>
+</section>
+<script>
+const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const el = (tag, parent, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; parent.appendChild(n); return n; };
+const seg = Intl.Segmenter ? new Intl.Segmenter("hi", {granularity: "grapheme"}) : null;
+const virama = /[\u094D\u09CD\u0A4D\u0ACD\u0B4D\u0C4D\u0CCD\u0D4D]\u200D?$/;  // a conjunct stays on one tile
+function cut(text) {
+  const s = text.trim();
+  if (!seg) return /^[\x20-\x7e]*$/.test(s) ? [...s] : s.split(/(\s+)/).filter(Boolean);  // no Segmenter: whole-word tiles
+  const out = [];
+  for (const {segment} of seg.segment(s)) {
+    if (virama.test(out.at(-1) || "") && /^\p{L}/u.test(segment)) out[out.length - 1] += segment; else out.push(segment);
+  }
+  return out;
+}
+let shown = {ra: "", rb: ""}, req = 0, busy = "";
+const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+
+function size() {
+  const w = $("stage").clientWidth * .94, names = [shown.ra, shown.rb];
+  const whole = Math.max(...names.map(n => cut(n).length), 1), word = Math.max(...names.flatMap(n => n.split(/\s+/)).map(n => cut(n).length), 1);
+  const one = w / (whole * 1.18 + 1.8), fit = one >= 48 ? one : w / (Math.max(word, 5) * 1.25 + 1.8);
+  let px = Math.max(18, Math.min(innerWidth < 600 ? 48 : Math.min(rem() * 3.9, innerHeight * .057), fit));
+  $("tray").style.setProperty("--s", px + "px");
+  // wide screens: keep the type clear of the stamp
+  const phone = innerWidth <= 600, room = parseFloat(getComputedStyle($("stage")).minHeight) - rem() * (phone ? 2.8 : 4);
+  while ((phone || innerWidth >= 960) && px > 18 && $("tray").offsetHeight > room) $("tray").style.setProperty("--s", (px -= 2) + "px");
+  // phone: the stage never grows, so the form stays put
+  $("tray").style.scale = phone ? Math.min(1, room / $("tray").offsetHeight) : "";
+}
+function set(id, name) {
+  const row = $(id), next = cut(name), old = cut(shown[id]);
+  shown[id] = name; row.textContent = "";
+  let fresh = 0, group = null;
+  next.forEach((c, i) => {
+    if (!c.trim()) return group = null;
+    group ||= el("div", row, "", "w");
+    const b = el("div", group, "", "b"); el("u", b); el("i", b); el("span", b, c.toLocaleUpperCase());
+    b.style.setProperty("--i", i); if (!seg && c.length > 1) b.classList.add("wide"); if (old[i] === c) b.classList.add("kept"); else b.style.setProperty("--t", fresh++ * .06 + "s");
+  });
+  size();
+}
+/* longest common subsequence: which letters of each row have no partner */
+function mark() {
+  const norm = id => [...$(id).querySelectorAll(".b")].filter(n => /[\p{L}\p{M}\p{N}]/u.test(n.textContent));  // punctuation is not marked
+  const A = norm("ra"), B = norm("rb"), x = A.map(n => n.textContent), y = B.map(n => n.textContent);
+  const scripts = ["Latin","Devanagari","Bengali","Gurmukhi","Gujarati","Oriya","Tamil","Telugu","Kannada","Malayalam"].map(n => new RegExp(`\\p{Script=${n}}`, "u"));
+  const script = s => scripts.findIndex(re => re.test(s.join("")));
+  if (script(x) !== script(y)) return;  // different scripts cannot be compared letter by letter
+  const t = Array.from({length: x.length + 1}, () => Array(y.length + 1).fill(0));
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--)
+    t[i][j] = x[i] === y[j] ? t[i+1][j+1] + 1 : Math.max(t[i+1][j], t[i][j+1]);
+  const hit = new Set();
+  for (let i = 0, j = 0; i < x.length && j < y.length;) {
+    if (x[i] === y[j]) { hit.add(A[i++]); hit.add(B[j++]); }
+    else if (t[i+1][j] >= t[i][j+1]) i++; else j++;
+  }
+  [...A, ...B].forEach((n, i) => { n.style.animation = hit.has(n) ? "none" : `bob 2.4s ease-in-out ${1.2 + i * .1}s infinite`; n.style.setProperty("--t", i * .035 + "s"); n.classList.add(hit.has(n) ? "same" : "off"); });
+}
+function clear() {
+  req++; busy = ""; $("go").removeAttribute("aria-disabled"); $("fx").textContent = "";
+  $("stage").classList.remove("shake");
+  last = null; $("card").hidden = true; $("tax").textContent = ""; $("engine").textContent = "";
+  $("r").textContent = ""; $("r").className = ""; $("l").textContent = ""; $("c").textContent = "";
+  document.querySelectorAll(".b").forEach(b => { b.classList.remove("off", "same"); b.classList.add("kept"); b.style.animation = ""; });
+}
+["a", "b"].forEach(k => $(k).oninput = () => { clear(); set("r" + k, $(k).value.trim() || $(k).placeholder); });
+
+/* a wooden hand stamp drops on the verdict and type chips fly off */
+function strike(result) {
+  const fx = $("fx"), tool = el("div", fx); tool.id = "tool";
+  for (let i = 0; i < 4; i++) el("b", tool);
+  for (let i = 0; i < 36; i++) {
+    const n = el("i", fx, "", result), a = i * 2.4, r = 90 + i * 37 % 170;
+    n.animate([{opacity: 1, transform: "none"}, {opacity: 0, transform: `translate3d(${Math.cos(a) * r}px,${Math.sin(a) * r * .7}px,${i * 53 % 320 - 100}px) rotate3d(1,1,1,${i * 97}deg)`}],
+      {delay: 500, duration: 800 + i % 5 * 120, easing: "cubic-bezier(.16,1,.3,1)"});
+  }
+}
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const a = $("a").value, b = $("b").value, key = JSON.stringify([a, b]);
+  if (key === busy) return;  // this pair is already being checked
+  clear(); set("ra", a); set("rb", b);
+  if (!a.trim() || !b.trim()) { $("r").textContent = "Type a name in both boxes."; return; }
+  const mine = req; busy = key; $("go").setAttribute("aria-disabled", "true"); $("r").textContent = "Checking...";
+  try {
+    const res = await fetch("api/check", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({name_a: a, name_b: b}), signal: AbortSignal.timeout(30000)});
+    const d = await res.json().catch(x => { if (x.name === "TimeoutError") throw x; return {}; });
+    if (mine !== req) return;  // the names changed while we waited
+    if (!res.ok || !d.result) {
+      $("r").textContent = d.code === "BAD_INPUT" ? "Type a name with letters in both boxes."
+        : d.error || (res.status === 429 ? "Too many checks. Wait a minute and try again." : "The server had a problem. Try again shortly.");
+      return;
+    }
+    const word = {match: "Match", borderline: "Check by hand", likely_reject: "Likely reject"}[d.result];
+    mark();
+    $("r").textContent = word; el("small", $("r"), "estimate only"); $("r").className = "on " + d.result;
+    if (!still) { $("stage").classList.add("shake"); strike(d.result); }
+    $("engine").textContent = d.engine;
+    last = {a: a.trim(), b: b.trim(), word, result: d.result, engine: d.engine, tax: ""}; $("card").hidden = false; stats(); tax(last, mine);
+    d.reasons.forEach(t => el("li", $("l"), t));
+    const only = n => d.differences.filter(x => x.note === n), one = only("only in first name"), two = only("only in second name");
+    const cards = d.differences.filter(x => !one.includes(x) && !two.includes(x));
+    for (let i = 0; i < Math.max(one.length, two.length); i++) cards.push({a: one[i]?.a, b: two[i]?.b, note: one[i] && two[i] ? "different word" : "extra word"});
+    cards.forEach(x => { const li = el("li", $("c")); el("small", li, x.note[0].toUpperCase() + x.note.slice(1)); [x.a, x.b].forEach(v => el(v ? "b" : "span", li, v || "not there", v ? "" : "none")); });
+    // keep the written verdict on screen without moving more than needed
+    const end = $("r").getBoundingClientRect().bottom + 16 - innerHeight;
+    if (end > 0) scrollBy({top: end, behavior: still ? "auto" : "smooth"});
+  } catch (x) { if (mine === req) $("r").textContent = x.name === "TimeoutError" ? "The server took too long. Try again." : "Could not reach the server. Check your connection and try again."; }
+  finally { if (mine === req) { busy = ""; $("go").removeAttribute("aria-disabled"); } }
+};
+async function post(path, body) {
+  const res = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body), signal: AbortSignal.timeout(15000)});
+  return res.json();
+}
+async function tax(pair, mine) {
+  const d = await post("api/tokens", {name_a: pair.a, name_b: pair.b}).catch(() => null);
+  if (!d || !d.available || mine !== req) return;
+  const best = d.counts.find(c => c.ratio) || d.counts[0];
+  pair.tax = best.ratio ? `Tokenizer tax: the Indic spelling takes ${best.ratio}x the tokens of the Latin one (${best.tokenizer})`
+    : `${best.tokenizer} tokens: ${best.a} vs ${best.b}`;
+  $("tax").textContent = d.counts.map(c => `${c.tokenizer}: ${c.a} vs ${c.b}${c.ratio ? ` (Indic ${c.ratio}x)` : ""}`).join(" · ");
+}
+let last = null;
+$("card").onclick = () => {
+  if (!last) return;
+  const cv = document.createElement("canvas"); cv.width = 1200; cv.height = 630;
+  const g = cv.getContext("2d"), ink = {match: "#45e0a0", borderline: "#ffc043", likely_reject: "#ff6240"}[last.result];
+  const write = (text, y, size, color) => { g.fillStyle = color; g.font = `${size}px Rozha, serif`; g.fillText(text, 600, y, 1100); };
+  g.fillStyle = "#111c46"; g.fillRect(0, 0, 1200, 630); g.textAlign = "center";
+  write("The Spelling Tax", 90, 56, "#f6ecd6");
+  write(last.a, 200, 64, "#f6ecd6"); write("vs", 250, 32, "#c3c6e6"); write(last.b, 320, 64, "#f6ecd6");
+  g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(340, 360, 520, 120); write(last.word, 440, 68, ink);
+  write(last.tax, 530, 28, "#c3c6e6");
+  write(`Estimate only, not official. ${last.engine}. ${location.host}`, 590, 26, "#c3c6e6");
+  const link = el("a", document.body); link.href = cv.toDataURL("image/png"); link.download = "spelling-tax.png"; link.click(); link.remove();
+};
+const stats = () => fetch("api/stats").then(r => r.json()).then(d => $("count").textContent = `${d.checks} checks run so far`).catch(() => {});
+stats();
+$("flag").onsubmit = async e => {
+  e.preventDefault(); $("fm").textContent = "Sending...";
+  const d = await post("api/flag", {name_a: $("fa").value, name_b: $("fb").value, note: $("fn").value}).catch(() => ({}));
+  $("fm").textContent = d.saved ? "Saved. Thank you." : d.error || "Could not save it. Try again.";
+  if (d.saved) $("flag").reset();
+};
+function table(node, head, rows) {
+  node.textContent = "";
+  const tr = el("tr", node); head.forEach(h => el("th", tr, h));
+  rows.forEach(r => { const line = el("tr", node); r.forEach(v => el("td", line, String(v ?? "-"))); });
+}
+fetch("bench/results.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  table($("sum"), ["Model", "Status", "Pairs", "Accuracy %", "False accept %", "Avg ms"], d.summary.map(x => [x.model, x.status, x.n, x.accuracy, x.false_accept, x.avg_ms]));
+  d.summary.forEach(x => el("option", $("bm"), x.model));
+  const draw = () => {
+    const q = $("bq").value.toLowerCase();
+    const hit = d.rows.filter(x => x.model === $("bm").value && (!$("be").checked || x.status === "OK" && x.prediction !== x.gold) && `${x.name_a} ${x.name_b}`.toLowerCase().includes(q));
+    table($("rows"), ["Name A", "Name B", "Expected", "Answered"], hit.map(x => [x.name_a, x.name_b, x.gold, x.status === "OK" ? x.prediction : x.status]));
+    $("bn").textContent = `${hit.length} rows`;
+  };
+  $("bm").onchange = $("bq").oninput = $("be").onchange = draw; draw();
+}).catch(() => $("bench").hidden = true);
+[["Laxmi Devi", "Lakshmi Devi"], ["Amit Kumar", "Sumit Kumar"], ["राम सिंह", "Ram Singh"], ["R. K. Sharma", "Rajesh Kumar Sharma"]].forEach(([a, b]) => {
+  const btn = el("button", $("eg"), a + " vs " + b); btn.type = "button";
+  btn.onclick = () => { $("a").value = a; $("b").value = b; $("f").requestSubmit(); };
+});
+set("ra", "Laxmi Devi"); set("rb", "Lakshmi Devi");
+addEventListener("resize", size); new ResizeObserver(size).observe($("stage")); document.fonts.ready.then(size);
+if (!still) {
+  "ALSKहमरSVमD".split("").forEach((c, i) => { const n = el("i", $("sky"), c); n.style.cssText = `left:${(i * 37) % 96}%;--z:${-((i * 97) % 500)}px;--d:${26 + i % 5 * 6}s;--w:${-i * 4.3}s`; });
+  let px = 0, py = 0, seen = 0;
+  addEventListener("pointermove", e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; seen = e.timeStamp; });
+  let drag = null, sx = 0, sy = 0, vx = 0;
+  $("stage").onpointerdown = e => { drag = [e.clientX, e.clientY]; vx = 0; $("stage").setPointerCapture(e.pointerId); };
+  $("stage").onpointermove = e => { if (!drag) return; vx = (e.clientX - drag[0]) * .5; sx += vx; sy = Math.max(-50, Math.min(50, sy - (e.clientY - drag[1]) * .3)); drag = [e.clientX, e.clientY]; };
+  $("stage").onpointerup = $("stage").onpointercancel = () => drag = null;
+  let raf = 0, away = false;
+  const put = (k, v) => { v = Math.round(v * 2) / 2 + "deg"; if ($("tray").style.getPropertyValue(k) !== v) $("tray").style.setProperty(k, v); };
+  const tick = t => {
+    const idle = !seen || t - seen > 2500;
+    if (!drag) { sx += vx; vx *= .94; if (Math.abs(vx) < .5) { sx -= Math.round(sx / 360) * 360; sx *= .95; sy *= .95; } }
+    put("--ry", sx + (idle ? Math.sin(t / 1900) * 16 : px * 40));
+    put("--rx", sy + (idle ? -18 + Math.cos(t / 2600) * 6 : -16 - py * 26));
+    raf = away ? 0 : requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  new IntersectionObserver(([e]) => {
+    away = !e.isIntersecting; $("stage").classList.toggle("away", away);
+    if (!away && !raf) raf = requestAnimationFrame(tick);
+  }).observe($("stage"));
+}
+</script>

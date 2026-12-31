@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: spelling-tax
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - {key: MODEL_URL, sync: false}
+      - {key: HF_TOKEN, sync: false}
+      - {key: UPSTASH_REDIS_REST_URL, sync: false}
+      - {key: UPSTASH_REDIS_REST_TOKEN, sync: false}
