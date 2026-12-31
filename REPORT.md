@@ -15,7 +15,7 @@ Track 1 report by Aryan Mashalkar. Live demo: https://spelling-tax.onrender.com 
 | v6 | 98% | 2 | 0 |
 | Irys (web) | 98% | 1 | 1 |
 | Claude | 97% | 2 | 1 |
-| Rules only (live site) | 90% | 0 | 9 |
+| Rules only (live fallback) | 90% | 0 | 9 |
 | ChatGPT (web) | 89% | 3 | 1 |
 | Rules + v6 | 88% | 0 | 0 |
 | Gemini (web) | 84% | 14 | 2 |
@@ -105,7 +105,7 @@ The Blackboard stores names as free text and does not compare them. The pull req
 
 - Checked names are not stored; only pairs a user chooses to flag are saved. Never enter real ID numbers.
 - Model weights are not in the repository.
-- The live site runs rules only (90%, no false accepts, 9 hard false rejects). Rules + v6 needs a model server connected through `MODEL_URL`.
+- The live site runs Rules + v6 while a small free-credit CPU server lasts, and falls back to rules only (90%, no false accepts, 9 hard false rejects). The benchmark scores were not re-measured on that server.
 - The check counter on the free host can reset and may include my own test checks.
 - 100 mostly synthetic pairs cannot show how this behaves on real documents.
 - Known misses: மோகன் / Mogan still matches, and मदन लाल / Madna Lal is still rejected.

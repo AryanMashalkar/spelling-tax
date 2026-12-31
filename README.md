@@ -24,7 +24,7 @@ What the 100-pair benchmark shows:
 
 ![Benchmark chart](bench/chart.png)
 
-**What is live:** the free Render site runs **Rules only** (90%, 0 false accepts, 9 hard false rejects) and sleeps when idle, so the first load can take about a minute. **Rules + v6** applies only when `MODEL_URL` points at a running v6 server.
+**What is live:** the free Render site runs **Rules + v6**, with v6 on a small CPU server (`bench/modal_v6.py`) funded by limited free credit. A first check takes about 12 seconds while the model wakes, later ones a few seconds. If the model server is unavailable, the site falls back to **Rules only** (90%, 0 false accepts, 9 hard false rejects) and says which engine answered.
 
 ## Run
 `python3 app.py` then open http://localhost:8000 (no installs needed; `pip install -r requirements.txt` adds token counts).
@@ -39,7 +39,7 @@ What the 100-pair benchmark shows:
 | Qwen3.5-4B v6 (this project) | 98.0% | 2 (3.7%) | 0 |
 | Irys, web, Thorough mode | 98.0% | 1 (1.9%) | 1 |
 | Claude Sonnet 5.6, names only | 97.0% | 2 (3.7%) | 1 |
-| Rules only (what the free deploy runs) | 90.0% | 0 | 9 |
+| Rules only (the free deploy's fallback) | 90.0% | 0 | 9 |
 | ChatGPT, web | 89.0% | 3 (5.6%) | 1 |
 | Rules + v6 (only when v6 is connected) | 88.0% | 0 | 0 |
 | Gemini, web, model "Auto" | 84.0% | 14 (25.9%) | 2 |
