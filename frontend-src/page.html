@@ -69,6 +69,7 @@ summary{cursor:pointer;font:400 1.4rem var(--disp)}#flag{display:grid;gap:.5rem;
 #filters input:not([type=checkbox]){width:14rem;font-size:1rem;padding:.4rem}#filters label{display:flex;gap:.3rem}select{font:inherit;background:var(--deep);color:var(--cream);border-radius:8px}
 .scroll{overflow-x:auto;max-height:24rem;overflow-y:auto}table{border-collapse:collapse;font-size:.85rem;width:100%}td,th{border-bottom:1px solid #5a69ad66;padding:.3rem .6rem;text-align:left}
 .note{margin-top:1rem;font-size:.88rem;color:var(--soft);max-width:60ch}
+.receipt{border:1px solid #5a69ad;border-radius:.5rem;padding:.5rem .8rem;margin:.5rem 0;overflow-wrap:anywhere}#strip table{font-size:.85rem}
 @media(min-width:60rem){#stage{min-height:min(25rem,48vh);padding:.5rem 0}#out .note{margin-top:.75rem}}
 .away,.away *{animation-play-state:paused!important}
 @media(max-width:37.5rem){main{gap:.8rem;padding-block:.75rem}h1{font-size:2.3rem}header p{font-size:.92rem;line-height:1.4;margin-top:.3rem}#stage{min-height:13.5rem;height:13.5rem;align-content:center;padding:.9rem 0}form{gap:.5rem}input{font-size:1.1rem;padding:.45rem .7rem}label{gap:.15rem}#go{font-size:1.35rem;padding:.45rem}#hint{display:none}#r.on{margin-block:.5rem}}
@@ -81,6 +82,7 @@ summary{cursor:pointer;font:400 1.4rem var(--disp)}#flag{display:grid;gap:.5rem;
 <div id="right">
 <div id="stage" aria-hidden="true"><div id="tray"><div id="bed"></div><div class="row" id="ra"></div><div class="row" id="rb"></div></div><p id="hint">Drag to spin</p></div>
 <section id="out"><div id="verdict"><div aria-live="polite"><h2 id="r"></h2><p id="engine"></p><ul id="l"></ul><ul id="c"></ul></div><div id="fx"></div></div>
+<div id="strip" class="scroll"></div>
 <p id="tax"></p><button type="button" id="card" hidden>Download share card</button>
 <p class="note"><b>Not official.</b> Informational only, not a PAN, Aadhaar or EPFO decision. Names you check are not logged or stored; only pairs you choose to flag are saved. Never enter real ID numbers. If a model is configured, both names are sent to it.</p></section>
 </div>
@@ -104,6 +106,16 @@ summary{cursor:pointer;font:400 1.4rem var(--disp)}#flag{display:grid;gap:.5rem;
 <div class="scroll"><table id="sum"></table></div>
 <div id="filters"><select id="bm" aria-label="Model"></select><input id="bq" placeholder="Search names" aria-label="Search names"><label><input type="checkbox" id="be"> Errors only</label></div>
 <div class="scroll"><table id="rows"></table></div><p id="bn"></p></details>
+<details id="trace"><summary>Legal-Matter Blackboard Trace (Irys PR)</summary>
+<p>Four synthetic documents, no real people. Pull request 77 on dl1683/irys-stateful-swarms.</p>
+<label><input type="checkbox" id="gate"> Gate ON (entity_resolution). Unticked: Gate OFF (stock blackboard)</label>
+<div id="tr"></div></details>
+<details id="batch"><summary>Batch CSV Audit (up to 100 pairs)</summary>
+<p>CSV with columns name_a,name_b. Rules only; names are not stored. Never include ID numbers.</p>
+<input type="file" id="csv" accept=".csv,text/csv" aria-label="CSV file"> <button type="button" id="s20">Load 20-pair sample</button> <button type="button" id="s100">Load 100-pair benchmark</button>
+<p id="bs" role="status"></p>
+<div id="bf" hidden><select id="bsel" aria-label="Show"><option value="">All</option><option value="match">Match</option><option value="borderline">Check by hand</option><option value="likely_reject">Likely reject</option></select> <button type="button" id="dl">Download triaged CSV</button></div>
+<div class="scroll"><table id="bt"></table></div></details>
 </section>
 <script>
 const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -164,7 +176,7 @@ function mark() {
   [...A, ...B].forEach((n, i) => { n.style.animation = hit.has(n) ? "none" : `bob 2.4s ease-in-out ${1.2 + i * .1}s infinite`; n.style.setProperty("--t", i * .035 + "s"); n.classList.add(hit.has(n) ? "same" : "off"); });
 }
 function clear() {
-  req++; busy = ""; $("go").removeAttribute("aria-disabled"); $("fx").textContent = "";
+  req++; busy = ""; $("strip").textContent = ""; $("go").removeAttribute("aria-disabled"); $("fx").textContent = "";
   $("stage").classList.remove("shake");
   last = null; $("card").hidden = true; $("tax").textContent = ""; $("engine").textContent = "";
   $("r").textContent = ""; $("r").className = ""; $("l").textContent = ""; $("c").textContent = "";
@@ -205,6 +217,7 @@ $("f").onsubmit = async e => {
     if (!still) { $("stage").classList.add("shake"); strike(d.result); }
     $("engine").textContent = d.engine;
     last = {a: a.trim(), b: b.trim(), word, result: d.result, engine: d.engine, tax: ""}; $("card").hidden = false; stats(); tax(last, mine);
+    strip(a.trim(), b.trim());
     d.reasons.forEach(t => el("li", $("l"), t));
     const only = n => d.differences.filter(x => x.note === n), one = only("only in first name"), two = only("only in second name");
     const cards = d.differences.filter(x => !one.includes(x) && !two.includes(x));
@@ -255,7 +268,19 @@ function table(node, head, rows) {
   const tr = el("tr", node); head.forEach(h => el("th", tr, h));
   rows.forEach(r => { const line = el("tr", node); r.forEach(v => el("td", line, String(v ?? "-"))); });
 }
+const WORD = {match: "Match", borderline: "Check by hand", likely_reject: "Likely reject", unparsed: "No valid answer"};
+const WHO = [["irys", "Irys"], ["qwen_v6", "v6"], ["rules_only", "Rules"], ["claude", "Claude"], ["chatgpt", "ChatGPT"], ["gemini", "Gemini"], ["rules+v6", "Rules+v6"]];
+let benched = null;
+/* what every benchmarked model answered, only for a pair that is in the 100 */
+function strip(a, b) {
+  const hit = benched ? benched.rows.filter(x => x.name_a === a && x.name_b === b && x.status === "OK") : [];
+  if (!hit.length) return;
+  el("p", $("strip"), `Benchmark answers for this pair. Correct answer: ${WORD[hit[0].gold]}`);
+  const t = el("table", $("strip"));
+  table(t, WHO.map(w => w[1]), [WHO.map(([m]) => { const x = hit.find(r => r.model === m); return x ? (x.prediction === x.gold ? "\u2713 " : "\u2717 ") + WORD[x.prediction] : "-"; })]);
+}
 fetch("bench/results.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  benched = d;
   table($("sum"), ["Model", "Status", "Pairs", "Accuracy %", "False accept %", "Avg ms"], d.summary.map(x => [x.model, x.status, x.n, x.accuracy, x.false_accept, x.avg_ms]));
   d.summary.forEach(x => el("option", $("bm"), x.model));
   const draw = () => {
@@ -270,6 +295,67 @@ fetch("bench/results.json").then(r => r.ok ? r.json() : Promise.reject()).then(d
   const btn = el("button", $("eg"), a + " vs " + b); btn.type = "button";
   btn.onclick = () => { $("a").value = a; $("b").value = b; $("f").requestSubmit(); };
 });
+const tryPair = (a, b) => { $("a").value = a; $("b").value = b; busy = ""; $("a").oninput(); $("f").requestSubmit(); };
+fetch("bench/disagreements.json").then(r => r.ok ? r.json() : Promise.reject()).then(list => {
+  const btn = el("button", $("eg"), "Try a pair where AI disagreed"); btn.type = "button";
+  let i = 0;
+  btn.onclick = () => { const p = list[i++ % list.length]; tryPair(p.name_a, p.name_b); };
+}).catch(() => {});
+fetch("bench/trace.json").then(r => r.ok ? r.json() : Promise.reject()).then(t => {
+  const card = (title, lines) => { const c = el("div", $("tr"), "", "receipt"); el("strong", c, title); lines.forEach(x => el("div", c, x)); };
+  const draw = () => {
+    $("tr").textContent = "";
+    t.documents.forEach(d => card(`${d.record}. ${d.file}`, d.text.trim().split("\n")));
+    if (!$("gate").checked) return card("Stock blackboard", ["Names are stored as free text and not compared. No warnings."]);
+    const pairs = k => t.after[k].map(p => `${p.a} / ${p.b} (records ${p.record_ids.join(", ")})`);
+    card("False split: likely one person", pairs("false_splits"));
+    card("False merge risk: keep separate", pairs("false_merge_risks"));
+  };
+  $("gate").onchange = draw; draw();
+}).catch(() => $("trace").hidden = true);
+/* batch audit */
+let audited = [];
+function parseCSV(text) {
+  const rows = [[""]]; let quoted = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], row = rows.at(-1);
+    if (quoted) { if (c !== '"') row[row.length - 1] += c; else if (text[i + 1] === '"') row[row.length - 1] += text[++i]; else quoted = false; }
+    else if (c === '"') quoted = true; else if (c === ",") row.push(""); else if (c === "\n") rows.push([""]); else if (c !== "\r") row[row.length - 1] += c;
+  }
+  return rows.filter(r => r.some(v => v.trim()));
+}
+function showBatch() {
+  const want = $("bsel").value;
+  table($("bt"), ["Name A", "Name B", "Triage", "Reason"], audited.filter(x => !want || x.result === want).map(x => [x.name_a, x.name_b, WORD[x.result], x.reason]));
+}
+async function audit(pairs) {
+  audited = []; $("bt").textContent = ""; $("bf").hidden = true;
+  if (!pairs.length || pairs.length > 100) return $("bs").textContent = `Give 1 to 100 pairs (got ${pairs.length}).`;
+  $("bs").textContent = "Checking...";
+  const d = await post("api/batch", {pairs}).catch(() => ({}));
+  if (!d.results) return $("bs").textContent = d.error || "Could not check the batch.";
+  audited = d.results.map((r, i) => ({...pairs[i], ...r}));
+  const n = k => audited.filter(x => x.result === k).length;
+  $("bs").textContent = `${d.engine}: ${n("match")} Match, ${n("borderline")} Check by hand, ${n("likely_reject")} Likely reject`;
+  $("bf").hidden = false; showBatch(); stats();
+}
+$("csv").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const rows = parseCSV(await file.text());
+  const head = rows[0]?.map(v => v.trim().toLowerCase()) || [], a = head.indexOf("name_a"), b = head.indexOf("name_b");
+  const body = a >= 0 && b >= 0 ? rows.slice(1) : rows;
+  audit(body.map(r => ({name_a: (r[a >= 0 ? a : 0] || "").trim(), name_b: (r[b >= 0 ? b : 1] || "").trim()})));
+  e.target.value = "";
+};
+const fromBench = n => audit((benched?.pairs || []).slice(0, n).map(p => ({name_a: p[0], name_b: p[1]})));
+$("s20").onclick = () => fromBench(20); $("s100").onclick = () => fromBench(100);
+$("bsel").onchange = showBatch;
+$("dl").onclick = () => {
+  const cell = v => `"${String(v).replace(/^[=+\-@\t]/, "'$&").replace(/"/g, '""')}"`;
+  const text = [["name_a", "name_b", "result", "code", "reason"], ...audited.map(x => [x.name_a, x.name_b, x.result, x.code, x.reason])].map(r => r.map(cell).join(",")).join("\r\n");
+  const link = el("a", document.body); link.href = URL.createObjectURL(new Blob(["\uFEFF" + text], {type: "text/csv"})); link.download = "spelling-tax-triage.csv"; link.click(); link.remove();
+};
 set("ra", "Laxmi Devi"); set("rb", "Lakshmi Devi");
 addEventListener("resize", size); new ResizeObserver(size).observe($("stage")); document.fonts.ready.then(size);
 if (!still) {

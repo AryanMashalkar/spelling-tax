@@ -144,6 +144,10 @@ def summarise(name, rows, exact):
             "false_accept": pct(sum(r["prediction"] == "match" for r in other), other),
             "avg_ms": round(sum(times) / len(times), 1) if times else None}
 
+LABELS = {"claude": "Claude Sonnet 5.6, fresh sub-agent given names only, 50 pairs per prompt, decision only",
+          "chatgpt": "ChatGPT web, 20 pairs per prompt, decision only", "irys": "Irys web (Thorough), 50 pairs per prompt, decision only",
+          "gemini": "Gemini web (model Auto), 50 pairs per prompt, decision only"}
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", default=",".join(MODELS))
@@ -175,7 +179,7 @@ def main(argv=None):
         got, who = run(name, cases, name.endswith("+2rand"))
         if got[0]["status"] != "PENDING" or name not in rows: rows[name], exact[name] = got, who
     for name, path in imports.items():
-        rows[name], exact[name] = imported(name, path, cases), "manual import"
+        rows[name], exact[name] = imported(name, path, cases), LABELS.get(name, "manual import")
     if "qwen_v6" in rows: rows["rules+v6"], exact["rules+v6"] = hybrid(cases, rows["qwen_v6"]), "rules.py + qwen_v6"
     summary = [summarise(n, r, exact.get(n)) for n, r in rows.items()]
     flat = [r for group in rows.values() for r in group]

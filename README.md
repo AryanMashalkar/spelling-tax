@@ -1,27 +1,31 @@
----
-title: The Spelling Tax
-emoji: 🔤
-colorFrom: indigo
-colorTo: red
-sdk: docker
-app_port: 7860
-pinned: false
-license: mit
----
-
-# The Spelling Tax (backend)
+# The Spelling Tax
 
 **Informational only. Never enter real ID numbers. Not a PAN, Aadhaar or EPFO decision.** Checked names are not logged or stored; only pairs you choose to flag are saved.
 
 
-**Live:** https://spelling-tax.onrender.com (free instance, rules only; it sleeps when idle, so the first load can take about a minute).
+## 30-second judge tour
+
+- **Live:** https://spelling-tax.onrender.com. Click "Try a pair where AI disagreed", then open the Blackboard Trace and Batch CSV Audit sections.
+- **Report (4 pages):** [REPORT.pdf](REPORT.pdf)
+- **Irys pull request:** https://github.com/dl1683/irys-stateful-swarms/pull/77
+- **Run v6 on a free Colab T4:** [bench/serve_v6_colab.ipynb](bench/serve_v6_colab.ipynb)
+- **Weights:** [v6 GGUF on Hugging Face](https://huggingface.co/AryanM121/kyc-name-match-judge-qwen3.5-4b-v6-GGUF) (269 downloads on 31 Dec 2026)
+
+What the 100-pair benchmark shows:
+
+1. **v6 (a 4B model) scores 98%, tied with Irys on the web.** Irys had 1 false accept to v6's 2. We do not claim to beat it.
+2. **A rules gate cut hard errors (false accepts plus hard false rejects) for every model that mostly gave valid answers:** v6 2→0, Irys 2→1, Claude 3→1, ChatGPT 4→1, Gemini 16→2. The price is 8 to 10 points of accuracy, because more pairs go to "check by hand". Zero false accepts after the gate follows from the rules having none. Only Rules + v6 ended with zero hard errors. Base Qwen is the exception (1→8).
+3. **The rules settled 36 of the 100 pairs as `match`, all correctly,** so those need no model call.
+
+![Benchmark chart](bench/chart.png)
+
+**What is live:** the free Render site runs **Rules only** (90%, 0 false accepts, 9 hard false rejects) and sleeps when idle, so the first load can take about a minute. **Rules + v6** applies only when `MODEL_URL` points at a running v6 server.
+
 ## Run
 `python3 app.py` then open http://localhost:8000 (no installs needed; `pip install -r requirements.txt` adds token counts).
 
 ## Benchmark
 `git clone https://github.com/AryanMashalkar/kyc-name-match-judge ../aryanmashalkar/kyc-name-match-judge` (or set `KYC_REPO`), then `python3 bench/run_benchmark.py`. Models without credentials are written as PENDING. See `.env.example`, and `--help` for importing answers from web-only tools. Results go to `bench/results.json` and `.csv`.
-
-![Benchmark chart](bench/benchmark_chart.png)
 
 100 held-out pairs (60 from the v6 blind test, 40 document-format). "False accept" is a `match` on a pair that is not one; "hard false reject" is `likely_reject` on a true match.
 
@@ -29,16 +33,18 @@ license: mit
 |---|---|---|---|
 | Qwen3.5-4B v6 (this project) | 98.0% | 2 (3.7%) | 0 |
 | Irys, web, Thorough mode | 98.0% | 1 (1.9%) | 1 |
+| Claude Sonnet 5.6, names only | 97.0% | 2 (3.7%) | 1 |
 | Rules only (what the free deploy runs) | 90.0% | 0 | 9 |
 | ChatGPT, web | 89.0% | 3 (5.6%) | 1 |
 | Rules + v6 (only when v6 is connected) | 88.0% | 0 | 0 |
 | Gemini, web, model "Auto" | 84.0% | 14 (25.9%) | 2 |
 | Base Qwen3.5-4B (Q8, CPU) | 25.0% | 0 | 1 |
-| Claude | PENDING | PENDING | PENDING |
 
 Read with care:
 - The pairs are mostly synthetic and follow the labelling policy v6 was trained on. The other models were not trained on it. A 1 or 2 pair difference means nothing at this size.
 - Web tools were run by hand in free chats, 20 to 50 pairs per prompt (ChatGPT 20, Irys and Gemini 50). Only the decision field was saved, and the exact prompt wording was not.
+- Claude ran as a fresh Claude Sonnet 5.6 sub-agent given only the names, 50 pairs per prompt. The exact prompts are in `bench/claude_prompt_*.txt`.
+- Local `qwen_v6` and `qwen_base` runs saved full raw prompts and replies.
 - Base Qwen got v6's short prompt. 67 of its 100 replies used a label that is not allowed (mostly `SCRIPT_VARIANT` as the decision), counted as wrong.
 - In the hybrid gate, 12 disagreements go to `borderline`.
 
@@ -48,13 +54,17 @@ The v6 weights are not in this repo (see [AryanM121 on Hugging Face](https://hug
 To run v6 locally: `pip install llama-cpp-python jinja2`, then `python bench/serve_gguf.py v6.gguf` and set `MODEL_URL=http://127.0.0.1:8081`.
 
 ## Routes
-`GET /`, `/api/health`, `/api/stats`, `/bench/results.json`; `POST /api/check`, `/api/tokens`, `/api/flag`.
+`GET /`, `/api/health`, `/api/stats`, `/bench/results.json`, `/bench/disagreements.json`, `/bench/trace.json`; `POST /api/check`, `/api/tokens`, `/api/flag`, `/api/batch`.
+
+`/api/batch` takes `{"pairs":[{"name_a","name_b"}]}` with up to 100 pairs. It uses the rules only, stores no names, rejects the whole batch if any pair looks like it holds an ID number, and is counted apart from single checks (`batch_pairs_since_restart`).
+
+`FAST_PATH=1` (off by default) skips the model when the rules already say `match`.
 
 ## Demo, codes and examples
 
 Open `http://127.0.0.1:8000/` for a phone-friendly demo page (no external assets). `code` values are stable:
 **match**: `EXACT`, `HONORIFIC`, `REORDERED`, `SPELLING_VARIANT`, `SCRIPT_VARIANT`; **borderline**: `INITIALS`, `INITIAL_ORDER`, `MISSING_PART`, `SURNAME_MISMATCH`, `SOUND`, `NEAR_SPELLING`, `RELATION_MISMATCH`, `AMBIGUOUS_TITLE`; **likely_reject**: `GIVEN_NAME_MISMATCH`, `MIDDLE_NAME_MISMATCH`, `INITIAL_CONFLICT`, `GENDER_SUFFIX`.
-Errors are `{"error","code"}` with `BAD_INPUT`, `LENGTH_REQUIRED`, `TOO_LARGE`, `RATE_LIMITED`, `NOT_FOUND` or `UNSUPPORTED`.
+Errors are `{"error","code"}` with `BAD_INPUT`, `LENGTH_REQUIRED`, `TOO_LARGE`, `RATE_LIMITED`, `NOT_FOUND` or `UNSUPPORTED`; `/api/batch` adds `BAD_BATCH` and `ID_NUMBER`.
 
 `Asha Nair` / `NAIR ASHA`
 
@@ -76,7 +86,7 @@ Errors are `{"error","code"}` with `BAD_INPUT`, `LENGTH_REQUIRED`, `TOO_LARGE`, 
 
 ## Privacy
 
-Checked names are not logged or stored; flagged pairs are saved in `DATA_DIR`. With `MODEL_URL` set, both names are sent to that endpoint, so run one you control
+Checked names, including batch uploads, are not logged or stored; flagged pairs are saved in `DATA_DIR`. With `MODEL_URL` set, both names are sent to that endpoint, so run one you control
 (and check its own logging).
 
 ## Optional model

@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from jinja2 import Environment
 from llama_cpp import Llama
 
-llm = Llama(sys.argv[1], n_ctx=1024, verbose=False)
+llm = Llama(sys.argv[1], n_ctx=1024, n_gpu_layers=-1, verbose=False)  # ignored by CPU-only builds
 env = Environment()
 env.globals["raise_exception"] = lambda m: (_ for _ in ()).throw(ValueError(m))
 template = env.from_string(llm.metadata["tokenizer.chat_template"])

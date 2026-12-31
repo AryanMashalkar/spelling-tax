@@ -111,7 +111,7 @@ class ApiTest(unittest.TestCase):
         status, out, headers = self.post({"name_a": "Asha Nair", "name_b": "asha nair"})
         self.assertEqual((status, out["result"], out["source"]), (200, "match", "rules"))
         self.assertEqual(headers["Access-Control-Allow-Origin"], "*")
-        self.assertEqual(call(self.url + "/api/stats")[1], {"checks": before + 1})
+        self.assertEqual(call(self.url + "/api/stats")[1]["checks"], before + 1)
         self.assertTrue(call(self.url + "/api/health")[1]["ok"])
 
     def test_demo_page(self):

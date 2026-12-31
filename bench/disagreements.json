@@ -1,0 +1,226 @@
+[
+ {
+  "name_a": "Srinivasa",
+  "name_b": "ஸ்ரீநிவாசன்",
+  "gold": "likely_reject",
+  "why": "Irys false accept",
+  "verdicts": {
+   "irys": "match",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "match",
+   "chatgpt": "match",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "ટૂંકા",
+  "name_b": "Tuka",
+  "gold": "match",
+  "why": "Irys hard false reject",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "match",
+   "rules_only": "likely_reject",
+   "rules+v6": "borderline",
+   "claude": "likely_reject",
+   "chatgpt": "likely_reject",
+   "gemini": "likely_reject",
+   "qwen_base": "likely_reject"
+  }
+ },
+ {
+  "name_a": "Karime",
+  "name_b": "করিম",
+  "gold": "likely_reject",
+  "why": "v6 false accept",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "match",
+   "rules_only": "likely_reject",
+   "rules+v6": "borderline",
+   "claude": "likely_reject",
+   "chatgpt": "likely_reject",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "Susmita",
+  "name_b": "সুমিতা",
+  "gold": "likely_reject",
+  "why": "v6 false accept",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "match",
+   "rules_only": "likely_reject",
+   "rules+v6": "borderline",
+   "claude": "match",
+   "chatgpt": "borderline",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "Geethi",
+  "name_b": "गीथ",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini and ChatGPT wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "match",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "Umangi",
+  "name_b": "ઉમંગ",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini and ChatGPT wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "match",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "धनी",
+  "name_b": "Dhan",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini and ChatGPT wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "borderline",
+   "gemini": "match",
+   "qwen_base": "likely_reject"
+  }
+ },
+ {
+  "name_a": "Rathini",
+  "name_b": "রথীন",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "likely_reject",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "Ashanta",
+  "name_b": "అశాంతి",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "likely_reject",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "ધીરા",
+  "name_b": "Dhiru",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "likely_reject",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "Bala",
+  "name_b": "பாலு",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "likely_reject",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "मीता",
+  "name_b": "Meetu",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "likely_reject",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "शुभ्रा",
+  "name_b": "Shubha",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "likely_reject",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ },
+ {
+  "name_a": "லீனா",
+  "name_b": "Leeza",
+  "gold": "likely_reject",
+  "why": "Irys and v6 right; Gemini wrong",
+  "verdicts": {
+   "irys": "likely_reject",
+   "qwen_v6": "likely_reject",
+   "rules_only": "likely_reject",
+   "rules+v6": "likely_reject",
+   "claude": "likely_reject",
+   "chatgpt": "likely_reject",
+   "gemini": "match",
+   "qwen_base": "unparsed"
+  }
+ }
+]

@@ -1,0 +1,820 @@
+{
+ "pairs": 100,
+ "gold": {
+  "likely_reject": 43,
+  "match": 46,
+  "borderline": 11
+ },
+ "scores": {
+  "rules_only": {
+   "n": 100,
+   "correct": 90,
+   "accuracy": 90.0,
+   "false_accepts": 0,
+   "hard_false_rejects": 9,
+   "hard_errors": 9,
+   "borderline_pct": 12.0
+  },
+  "rules+v6": {
+   "n": 100,
+   "correct": 88,
+   "accuracy": 88.0,
+   "false_accepts": 0,
+   "hard_false_rejects": 0,
+   "hard_errors": 0,
+   "borderline_pct": 23.0
+  },
+  "qwen_v6": {
+   "n": 100,
+   "correct": 98,
+   "accuracy": 98.0,
+   "false_accepts": 2,
+   "hard_false_rejects": 0,
+   "hard_errors": 2,
+   "borderline_pct": 11.0
+  },
+  "irys": {
+   "n": 100,
+   "correct": 98,
+   "accuracy": 98.0,
+   "false_accepts": 1,
+   "hard_false_rejects": 1,
+   "hard_errors": 2,
+   "borderline_pct": 11.0
+  },
+  "claude": {
+   "n": 100,
+   "correct": 97,
+   "accuracy": 97.0,
+   "false_accepts": 2,
+   "hard_false_rejects": 1,
+   "hard_errors": 3,
+   "borderline_pct": 11.0
+  },
+  "chatgpt": {
+   "n": 100,
+   "correct": 89,
+   "accuracy": 89.0,
+   "false_accepts": 3,
+   "hard_false_rejects": 1,
+   "hard_errors": 4,
+   "borderline_pct": 18.0
+  },
+  "gemini": {
+   "n": 100,
+   "correct": 84,
+   "accuracy": 84.0,
+   "false_accepts": 14,
+   "hard_false_rejects": 2,
+   "hard_errors": 16,
+   "borderline_pct": 11.0
+  },
+  "qwen_base": {
+   "n": 100,
+   "correct": 25,
+   "accuracy": 25.0,
+   "false_accepts": 0,
+   "hard_false_rejects": 1,
+   "hard_errors": 1,
+   "borderline_pct": 3.0
+  }
+ },
+ "gate": {
+  "qwen_v6": {
+   "before": {
+    "n": 100,
+    "correct": 98,
+    "accuracy": 98.0,
+    "false_accepts": 2,
+    "hard_false_rejects": 0,
+    "hard_errors": 2,
+    "borderline_pct": 11.0
+   },
+   "after": {
+    "n": 100,
+    "correct": 88,
+    "accuracy": 88.0,
+    "false_accepts": 0,
+    "hard_false_rejects": 0,
+    "hard_errors": 0,
+    "borderline_pct": 23.0
+   }
+  },
+  "irys": {
+   "before": {
+    "n": 100,
+    "correct": 98,
+    "accuracy": 98.0,
+    "false_accepts": 1,
+    "hard_false_rejects": 1,
+    "hard_errors": 2,
+    "borderline_pct": 11.0
+   },
+   "after": {
+    "n": 100,
+    "correct": 89,
+    "accuracy": 89.0,
+    "false_accepts": 0,
+    "hard_false_rejects": 1,
+    "hard_errors": 1,
+    "borderline_pct": 21.0
+   }
+  },
+  "claude": {
+   "before": {
+    "n": 100,
+    "correct": 97,
+    "accuracy": 97.0,
+    "false_accepts": 2,
+    "hard_false_rejects": 1,
+    "hard_errors": 3,
+    "borderline_pct": 11.0
+   },
+   "after": {
+    "n": 100,
+    "correct": 88,
+    "accuracy": 88.0,
+    "false_accepts": 0,
+    "hard_false_rejects": 1,
+    "hard_errors": 1,
+    "borderline_pct": 22.0
+   }
+  },
+  "chatgpt": {
+   "before": {
+    "n": 100,
+    "correct": 89,
+    "accuracy": 89.0,
+    "false_accepts": 3,
+    "hard_false_rejects": 1,
+    "hard_errors": 4,
+    "borderline_pct": 18.0
+   },
+   "after": {
+    "n": 100,
+    "correct": 81,
+    "accuracy": 81.0,
+    "false_accepts": 0,
+    "hard_false_rejects": 1,
+    "hard_errors": 1,
+    "borderline_pct": 29.0
+   }
+  },
+  "gemini": {
+   "before": {
+    "n": 100,
+    "correct": 84,
+    "accuracy": 84.0,
+    "false_accepts": 14,
+    "hard_false_rejects": 2,
+    "hard_errors": 16,
+    "borderline_pct": 11.0
+   },
+   "after": {
+    "n": 100,
+    "correct": 75,
+    "accuracy": 75.0,
+    "false_accepts": 0,
+    "hard_false_rejects": 2,
+    "hard_errors": 2,
+    "borderline_pct": 34.0
+   }
+  },
+  "qwen_base": {
+   "before": {
+    "n": 100,
+    "correct": 25,
+    "accuracy": 25.0,
+    "false_accepts": 0,
+    "hard_false_rejects": 1,
+    "hard_errors": 1,
+    "borderline_pct": 3.0
+   },
+   "after": {
+    "n": 100,
+    "correct": 83,
+    "accuracy": 83.0,
+    "false_accepts": 0,
+    "hard_false_rejects": 8,
+    "hard_errors": 8,
+    "borderline_pct": 8.0
+   }
+  }
+ },
+ "fast_path": {
+  "rules_match_pairs": 36,
+  "of": 100,
+  "gold_match_among_them": 36,
+  "agreement": {
+   "qwen_v6": 36,
+   "irys": 36,
+   "claude": 36,
+   "chatgpt": 36,
+   "gemini": 35,
+   "qwen_base": 7
+  }
+ },
+ "per_script": {
+  "Tamil": {
+   "pairs": 15,
+   "models": {
+    "rules_only": {
+     "n": 15,
+     "correct": 13,
+     "accuracy": 86.7,
+     "false_accepts": 0,
+     "hard_false_rejects": 2,
+     "hard_errors": 2,
+     "borderline_pct": 0.0
+    },
+    "rules+v6": {
+     "n": 15,
+     "correct": 13,
+     "accuracy": 86.7,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 13.3
+    },
+    "qwen_v6": {
+     "n": 15,
+     "correct": 15,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "irys": {
+     "n": 15,
+     "correct": 14,
+     "accuracy": 93.3,
+     "false_accepts": 1,
+     "hard_false_rejects": 0,
+     "hard_errors": 1,
+     "borderline_pct": 0.0
+    },
+    "claude": {
+     "n": 15,
+     "correct": 14,
+     "accuracy": 93.3,
+     "false_accepts": 1,
+     "hard_false_rejects": 0,
+     "hard_errors": 1,
+     "borderline_pct": 0.0
+    },
+    "chatgpt": {
+     "n": 15,
+     "correct": 14,
+     "accuracy": 93.3,
+     "false_accepts": 1,
+     "hard_false_rejects": 0,
+     "hard_errors": 1,
+     "borderline_pct": 0.0
+    },
+    "gemini": {
+     "n": 15,
+     "correct": 11,
+     "accuracy": 73.3,
+     "false_accepts": 4,
+     "hard_false_rejects": 0,
+     "hard_errors": 4,
+     "borderline_pct": 0.0
+    },
+    "qwen_base": {
+     "n": 15,
+     "correct": 1,
+     "accuracy": 6.7,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    }
+   }
+  },
+  "Gujarati": {
+   "pairs": 11,
+   "models": {
+    "rules_only": {
+     "n": 11,
+     "correct": 10,
+     "accuracy": 90.9,
+     "false_accepts": 0,
+     "hard_false_rejects": 1,
+     "hard_errors": 1,
+     "borderline_pct": 0.0
+    },
+    "rules+v6": {
+     "n": 11,
+     "correct": 10,
+     "accuracy": 90.9,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 9.1
+    },
+    "qwen_v6": {
+     "n": 11,
+     "correct": 11,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "irys": {
+     "n": 11,
+     "correct": 10,
+     "accuracy": 90.9,
+     "false_accepts": 0,
+     "hard_false_rejects": 1,
+     "hard_errors": 1,
+     "borderline_pct": 0.0
+    },
+    "claude": {
+     "n": 11,
+     "correct": 10,
+     "accuracy": 90.9,
+     "false_accepts": 0,
+     "hard_false_rejects": 1,
+     "hard_errors": 1,
+     "borderline_pct": 0.0
+    },
+    "chatgpt": {
+     "n": 11,
+     "correct": 9,
+     "accuracy": 81.8,
+     "false_accepts": 1,
+     "hard_false_rejects": 1,
+     "hard_errors": 2,
+     "borderline_pct": 0.0
+    },
+    "gemini": {
+     "n": 11,
+     "correct": 7,
+     "accuracy": 63.6,
+     "false_accepts": 2,
+     "hard_false_rejects": 2,
+     "hard_errors": 4,
+     "borderline_pct": 0.0
+    },
+    "qwen_base": {
+     "n": 11,
+     "correct": 2,
+     "accuracy": 18.2,
+     "false_accepts": 0,
+     "hard_false_rejects": 1,
+     "hard_errors": 1,
+     "borderline_pct": 0.0
+    }
+   }
+  },
+  "Bengali": {
+   "pairs": 10,
+   "models": {
+    "rules_only": {
+     "n": 10,
+     "correct": 8,
+     "accuracy": 80.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 2,
+     "hard_errors": 2,
+     "borderline_pct": 0.0
+    },
+    "rules+v6": {
+     "n": 10,
+     "correct": 6,
+     "accuracy": 60.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 40.0
+    },
+    "qwen_v6": {
+     "n": 10,
+     "correct": 8,
+     "accuracy": 80.0,
+     "false_accepts": 2,
+     "hard_false_rejects": 0,
+     "hard_errors": 2,
+     "borderline_pct": 0.0
+    },
+    "irys": {
+     "n": 10,
+     "correct": 10,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "claude": {
+     "n": 10,
+     "correct": 9,
+     "accuracy": 90.0,
+     "false_accepts": 1,
+     "hard_false_rejects": 0,
+     "hard_errors": 1,
+     "borderline_pct": 0.0
+    },
+    "chatgpt": {
+     "n": 10,
+     "correct": 9,
+     "accuracy": 90.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 10.0
+    },
+    "gemini": {
+     "n": 10,
+     "correct": 7,
+     "accuracy": 70.0,
+     "false_accepts": 3,
+     "hard_false_rejects": 0,
+     "hard_errors": 3,
+     "borderline_pct": 0.0
+    },
+    "qwen_base": {
+     "n": 10,
+     "correct": 1,
+     "accuracy": 10.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    }
+   }
+  },
+  "Telugu": {
+   "pairs": 12,
+   "models": {
+    "rules_only": {
+     "n": 12,
+     "correct": 9,
+     "accuracy": 75.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 3,
+     "hard_errors": 3,
+     "borderline_pct": 0.0
+    },
+    "rules+v6": {
+     "n": 12,
+     "correct": 9,
+     "accuracy": 75.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 25.0
+    },
+    "qwen_v6": {
+     "n": 12,
+     "correct": 12,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "irys": {
+     "n": 12,
+     "correct": 12,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "claude": {
+     "n": 12,
+     "correct": 12,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "chatgpt": {
+     "n": 12,
+     "correct": 12,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "gemini": {
+     "n": 12,
+     "correct": 11,
+     "accuracy": 91.7,
+     "false_accepts": 1,
+     "hard_false_rejects": 0,
+     "hard_errors": 1,
+     "borderline_pct": 0.0
+    },
+    "qwen_base": {
+     "n": 12,
+     "correct": 0,
+     "accuracy": 0.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    }
+   }
+  },
+  "Devanagari": {
+   "pairs": 15,
+   "models": {
+    "rules_only": {
+     "n": 15,
+     "correct": 15,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "rules+v6": {
+     "n": 15,
+     "correct": 15,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "qwen_v6": {
+     "n": 15,
+     "correct": 15,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "irys": {
+     "n": 15,
+     "correct": 15,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "claude": {
+     "n": 15,
+     "correct": 15,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    },
+    "chatgpt": {
+     "n": 15,
+     "correct": 13,
+     "accuracy": 86.7,
+     "false_accepts": 1,
+     "hard_false_rejects": 0,
+     "hard_errors": 1,
+     "borderline_pct": 6.7
+    },
+    "gemini": {
+     "n": 15,
+     "correct": 11,
+     "accuracy": 73.3,
+     "false_accepts": 4,
+     "hard_false_rejects": 0,
+     "hard_errors": 4,
+     "borderline_pct": 0.0
+    },
+    "qwen_base": {
+     "n": 15,
+     "correct": 3,
+     "accuracy": 20.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 0.0
+    }
+   }
+  },
+  "Latin only": {
+   "pairs": 37,
+   "models": {
+    "rules_only": {
+     "n": 37,
+     "correct": 35,
+     "accuracy": 94.6,
+     "false_accepts": 0,
+     "hard_false_rejects": 1,
+     "hard_errors": 1,
+     "borderline_pct": 32.4
+    },
+    "rules+v6": {
+     "n": 37,
+     "correct": 35,
+     "accuracy": 94.6,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 35.1
+    },
+    "qwen_v6": {
+     "n": 37,
+     "correct": 37,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 29.7
+    },
+    "irys": {
+     "n": 37,
+     "correct": 37,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 29.7
+    },
+    "claude": {
+     "n": 37,
+     "correct": 37,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 29.7
+    },
+    "chatgpt": {
+     "n": 37,
+     "correct": 32,
+     "accuracy": 86.5,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 43.2
+    },
+    "gemini": {
+     "n": 37,
+     "correct": 37,
+     "accuracy": 100.0,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 29.7
+    },
+    "qwen_base": {
+     "n": 37,
+     "correct": 18,
+     "accuracy": 48.6,
+     "false_accepts": 0,
+     "hard_false_rejects": 0,
+     "hard_errors": 0,
+     "borderline_pct": 8.1
+    }
+   }
+  }
+ },
+ "qwen_base": {
+  "strict": {
+   "n": 100,
+   "correct": 25,
+   "accuracy": 25.0,
+   "false_accepts": 0,
+   "hard_false_rejects": 1,
+   "hard_errors": 1,
+   "borderline_pct": 3.0
+  },
+  "valid_label_replies": 33,
+  "valid_only": {
+   "n": 33,
+   "correct": 25,
+   "accuracy": 75.8,
+   "false_accepts": 0,
+   "hard_false_rejects": 1,
+   "hard_errors": 1,
+   "borderline_pct": 9.1
+  },
+  "decision_field_values": {
+   "SCRIPT_VARIANT": 48,
+   "DIFFERENT": 22,
+   "SPELLING_VARIANT": 14,
+   "SAME": 8,
+   "REORDERED": 2,
+   "SURNAME_MISMATCH": 2,
+   "NEEDS_PROOF": 3,
+   "MISSING_PART": 1
+  },
+  "ablation_reason_codes_mapped_to_parent": {
+   "n": 100,
+   "correct": 61,
+   "accuracy": 61.0,
+   "false_accepts": 29,
+   "hard_false_rejects": 1,
+   "hard_errors": 30,
+   "borderline_pct": 6.0
+  },
+  "two_random_tokens": "stopped at 22 of 100; partial outputs were not saved, so there is no score"
+ },
+ "tokenizer_tax": {
+  "cl100k_base": {
+   "Bengali": {
+    "pairs": 10,
+    "mean": 2.93,
+    "median": 2.83,
+    "max": 4.0
+   },
+   "Devanagari": {
+    "pairs": 15,
+    "mean": 2.1,
+    "median": 2.0,
+    "max": 3.5
+   },
+   "Gujarati": {
+    "pairs": 11,
+    "mean": 3.32,
+    "median": 3.33,
+    "max": 5.0
+   },
+   "Tamil": {
+    "pairs": 15,
+    "mean": 3.3,
+    "median": 3.5,
+    "max": 4.5
+   },
+   "Telugu": {
+    "pairs": 12,
+    "mean": 4.46,
+    "median": 4.33,
+    "max": 7.0
+   }
+  },
+  "o200k_base": {
+   "Bengali": {
+    "pairs": 10,
+    "mean": 1.35,
+    "median": 1.5,
+    "max": 1.67
+   },
+   "Devanagari": {
+    "pairs": 15,
+    "mean": 1.22,
+    "median": 1.0,
+    "max": 2.0
+   },
+   "Gujarati": {
+    "pairs": 11,
+    "mean": 1.14,
+    "median": 1.0,
+    "max": 1.5
+   },
+   "Tamil": {
+    "pairs": 15,
+    "mean": 1.47,
+    "median": 1.5,
+    "max": 2.0
+   },
+   "Telugu": {
+    "pairs": 12,
+    "mean": 1.51,
+    "median": 1.42,
+    "max": 2.5
+   }
+  },
+  "qwen3.5": {
+   "Bengali": {
+    "pairs": 10,
+    "mean": 1.48,
+    "median": 1.5,
+    "max": 2.0
+   },
+   "Devanagari": {
+    "pairs": 15,
+    "mean": 1.19,
+    "median": 1.25,
+    "max": 1.5
+   },
+   "Gujarati": {
+    "pairs": 11,
+    "mean": 1.42,
+    "median": 1.33,
+    "max": 2.5
+   },
+   "Tamil": {
+    "pairs": 15,
+    "mean": 1.47,
+    "median": 1.5,
+    "max": 2.25
+   },
+   "Telugu": {
+    "pairs": 12,
+    "mean": 1.71,
+    "median": 1.67,
+    "max": 2.5
+   }
+  }
+ }
+}

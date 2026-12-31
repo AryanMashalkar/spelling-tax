@@ -1,0 +1,56 @@
+You verify names for Indian KYC. Compare the two names and reply with JSON only: {"decision": D, "reason": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Judge each numbered pair on its own. Reply with only a JSON array, one {"id":N,"decision":D} per pair, no reasons, no tools.
+1|Srinivasa|ஸ்ரீநிவாசன்
+2|Lipa|தீபா
+3|Divakar|திவாகர்
+4|Rucha|ருசி
+5|Udhai|ઉધઈ
+6|Shobhna|શોભના
+7|જીત|Heet
+8|ঝঙ্কার|Jhankar
+9|Rathini|রথীন
+10|Karime|করিম
+11|Anselm|আনসেল্ম
+12|Vyaas|વ્યાસ
+13|அசின்|Asin
+14|திருமூர்த்தி|Thirumoorthi
+15|அனுபல்லவி|Anupallavi
+16|Mahendar|మహేందర్
+17|Kalai|काला
+18|Draupadi|ద్రౌపది
+19|Geethi|गीथ
+20|ટૂંકા|Tuka
+21|Nika|నిక
+22|Umangi|ઉમંગ
+23|Reet|ప్రీత్
+24|Susmita|সুমিতা
+25|Vinny|विन्नी
+26|Ghesha|ঘেঁষা
+27|Baalan|பாலன்
+28|Mahavir|మహావీర్
+29|धनी|Dhan
+30|Shlok|শ্লোক
+31|ఉత్తమ్|Uttam
+32|கண|Ganai
+33|পুজিত|Punit
+34|Ashanta|అశాంతి
+35|लक्षमण|Lakshyan
+36|Jannat|जन्नत
+37|ધીરા|Dhiru
+38|Aakarshak|આકર્ષણ
+39|Athvaitha|அத்வைத
+40|આવ્યાં|Navya
+41|Raani|வாணி
+42|Bala|பாலு
+43|मीता|Meetu
+44|शुभ्रा|Shubha
+45|सुदिप्ता|Sudipta
+46|Kalanidhi|கலாநிதி
+47|Akram|আকরাম
+48|Sardar|সরদার
+49|उपमन्यु|Upamanyu
+50|Pamini|दामिनी

@@ -7,3 +7,5 @@ var/
 *.bin
 SPEC.md
 bench/prompts.csv.bak
+LAUNCH_KIT.md
+SUBMISSION_COPY.md

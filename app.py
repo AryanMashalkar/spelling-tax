@@ -5,9 +5,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import model, rules, store, tokens
 
 MAX_BODY, MAX_NAME = 4096, 100
+MAX_BATCH, MAX_BATCH_BODY = 100, 65536
 RATE, WINDOW = int(os.environ.get("RATE_LIMIT", "30")), 60
 DISCLAIMER = "An estimate only, not an official PAN, Aadhaar or EPFO decision."
 lock, hits = threading.Lock(), {}
+batch_pairs = 0  # counted apart from single checks; resets on restart
 ENGINE = os.environ.get("MODEL_LABEL", "Qwen3.5-4B v6") + " + Rules"
 BENCH = pathlib.Path(__file__).with_name("bench") / "results.json"
 PAGE = pathlib.Path(__file__).with_name("demo.html").read_bytes()
@@ -38,8 +40,10 @@ def merge(out, said):
 def check(a, b):
     out = rules.compare(a, b)
     out["source"] = "rules"
-    merge(out, model.ask(a, b))
-    out["engine"] = "Rules-only" if out["source"] == "rules" else ENGINE
+    # Optional: a rules match needs no model call. Off by default, because the model could still reject it.
+    fast = os.environ.get("FAST_PATH") == "1" and out["result"] == "match" and bool(model.endpoint())
+    if not fast: merge(out, model.ask(a, b))
+    out["engine"] = "Rules fast-path (v6 on hold)" if fast else "Rules-only" if out["source"] == "rules" else ENGINE
     out["disclaimer"] = DISCLAIMER
     return out
 
@@ -94,6 +98,20 @@ class Handler(BaseHTTPRequestHandler):
             return {"error": "The flag box is full.", "code": "FULL"}
         return {"saved": True}
 
+    def batch(self, pairs):
+        """Rules only, nothing stored. Any ID-like pair rejects the whole batch; names are never echoed back in errors."""
+        global batch_pairs
+        if not isinstance(pairs, list) or not 0 < len(pairs) <= MAX_BATCH:
+            return self.fail(400, "BAD_BATCH", f"send 1 to {MAX_BATCH} pairs")
+        names = [[p["name_a"], p["name_b"]] for p in pairs]
+        if not all(isinstance(n, str) and 0 < len(n.strip()) <= MAX_NAME for pair in names for n in pair): raise ValueError
+        bad = [i + 1 for i, (a, b) in enumerate(names) if store.looks_like_id(f"{a} | {b}")]
+        if bad: return self.fail(400, "ID_NUMBER", "Remove ID numbers. Rows: " + ", ".join(map(str, bad[:10])))
+        results = [rules.compare(a.strip(), b.strip()) for a, b in names]
+        with lock: batch_pairs += len(results)
+        self.reply(200, {"engine": "Rules-only batch", "disclaimer": DISCLAIMER,
+                         "results": [{"result": r["result"], "code": r["code"], "reason": r["reasons"][0] if r["reasons"] else ""} for r in results]})
+
     def do_OPTIONS(self): self.reply(204)
 
     def do_GET(self):
@@ -102,16 +120,17 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/health":
             return self.reply(200, {"ok": True, "model_configured": bool(model.endpoint())})
         if path == "/api/stats":
-            return self.reply(200, {"checks": store.count()})
-        if path == "/bench/results.json" and BENCH.is_file():
-            return self.reply(200, raw=BENCH.read_bytes())
+            return self.reply(200, {"checks": store.count(), "batch_pairs_since_restart": batch_pairs})
+        if path in ("/bench/results.json", "/bench/trace.json", "/bench/disagreements.json"):
+            served = BENCH.with_name(path.rsplit("/", 1)[1])
+            if served.is_file(): return self.reply(200, raw=served.read_bytes())
         self.fail(404, "NOT_FOUND", "not found")
 
     do_HEAD = do_GET
 
     def do_POST(self):
         path = self.path.partition("?")[0]
-        if path not in ("/api/check", "/api/tokens", "/api/flag"): return self.fail(404, "NOT_FOUND", "not found")
+        if path not in ("/api/check", "/api/tokens", "/api/flag", "/api/batch"): return self.fail(404, "NOT_FOUND", "not found")
         if not allow(self.client(), time.monotonic()):
             return self.fail(429, "RATE_LIMITED", "too many requests, try again in a minute")
         try:
@@ -119,9 +138,10 @@ class Handler(BaseHTTPRequestHandler):
             if size < 0: raise ValueError
         except ValueError:
             return self.fail(411, "LENGTH_REQUIRED", "Content-Length required")
-        if size > MAX_BODY: return self.fail(413, "TOO_LARGE", "request too large")
+        if size > (MAX_BATCH_BODY if path == "/api/batch" else MAX_BODY): return self.fail(413, "TOO_LARGE", "request too large")
         try:
             data = json.loads(self.rfile.read(size))
+            if path == "/api/batch": return self.batch(data["pairs"])
             names = [data["name_a"], data["name_b"]]
             if not all(isinstance(n, str) and 0 < len(n.strip()) <= MAX_NAME for n in names): raise ValueError
             names = [n.strip() for n in names]

@@ -1,0 +1,56 @@
+You verify names for Indian KYC. Compare the two names and reply with JSON only: {"decision": D, "reason": R}.
+SAME: EXACT (identical ignoring case/punctuation), HONORIFIC (only a title differs), REORDERED (same parts, new order), SPELLING_VARIANT (accepted alternate spelling), SCRIPT_VARIANT (same name in another script).
+NEEDS_PROOF: INITIALS (a part is only an initial that matches), MISSING_PART (a part is absent), SURNAME_MISMATCH (given name matches, surname differs).
+DIFFERENT: GIVEN_NAME_MISMATCH, MIDDLE_NAME_MISMATCH, INITIAL_CONFLICT (an initial does not match the full part).
+
+Judge each numbered pair on its own. Reply with only a JSON array, one {"id":N,"decision":D} per pair, no reasons, no tools.
+51|Kanchanamala|కాంచనమాల
+52|Pankti|पंक्ति
+53|Sajala|సరళ
+54|லீனா|Leeza
+55|Priyanka|ప్రియాంక
+56|માનસ|Manasi
+57|साहा|Sanha
+58|सुनीत|Suneet
+59|Kajani|கசன்
+60|Hasini|हसीन
+61|M. VASUDEV KHANNA|Devyani Vasudev Khanna
+62|PHADKE, MADHURI MUKUND|Madhuri Mukund Phadke
+63|VINAYAK TANDON|Vinayak Tandel
+64|JAYANT GADGIL|Jayanti Gadgil
+65|MADHURI TANDON|Madhuri Tandel
+66|FALGUNI DAMODAR TANDON|Falguni Damodar Tandon
+67|RAJANI MUKUND GODBOLE|Rajani Sadashiv Godbole
+68|JAYANT TAMBE|Jayanti Tambe
+69|Gautami Sathe|ગૌતમી સાઠે
+70|PARIMAL DAMODAR MITRA|Parimal Raghunath Mitra
+71|LALIT RANADE|Lalita Ranade
+72|OMKAR GODBOLE|Onkar Godbole
+73|LALIT KARVE|Lalita Karve
+74|VAIDEHI BHIDE|Vaidehi Bhise
+75|INDRAJIT PARANJAPE|Indrajit Paranjpe
+76|HEMANT KHARE|Hemanth Khare
+77|VAIDEHI S. GADGIL|Vaidehi Sadashiv Gadgil
+78|SANJANA WAGLE|Smt. Sanjana Grover
+79|KUMARI FALGUNI BAJAJ|Falguni Bajaj
+80|Omkar Sarkar|ఓమకార్ సరకార్
+81|DARSHAN MUKUND AHUJA|Darshan Damodar Ahuja
+82|UJJWAL PHADKE|Ujwal Phadke
+83|KUMARI Yashoda Wagle|Yashoda Wagle
+84|PARIMAL TANDON|Parimal Tandel
+85|DARSHAN MUKUND GARG|Darshan Damodar Garg
+86|CHARULATA BHIDE|Charulata Bhise
+87|INDRAJIT VASUDEV TAMBE|Indrajit Raghunath Tambe
+88|GARG, ABHINAV VASUDEV|Abhinav Vasudev Garg
+89|VINAYAK DAMODAR GARG|Vinayak Damodar Garg
+90|DEVYANI RANADE|Devyani Vasudev Ranade
+91|VAIDEHI KHARE|SMT Vaidehi Khanna
+92|Chinmay Chawla|చిన్మయ్ చావలా
+93|C. DAMODAR MITRA|Indrajit Damodar Mitra
+94|FALGUNI BAJAJ|SMT Falguni Godbole
+95|INDRAJIT MITRA|Indrajit Sadashiv Mitra
+96|K. DAMODAR WAGLE|Chinmay Damodar Wagle
+97|CHINMAY DAMODAR TAMBE|Chinmay Damodar Tambe
+98|VINAYAK VASUDEV BAJAJ|Vinayak Vasudev Bajaj
+99|PARIMAL RAGHUNATH RANADE|Parimal Raghunath Ranade
+100|ABHINAV MUKUND KHANNA|Abhinav Vasudev Khanna
