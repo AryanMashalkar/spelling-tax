@@ -71,7 +71,7 @@ summary{cursor:pointer;font:400 1.4rem var(--disp)}#flag{display:grid;gap:.5rem;
 #filters input:not([type=checkbox]){width:14rem;font-size:1rem;padding:.4rem}#filters label{display:flex;gap:.3rem}select{font:inherit;background:var(--deep);color:var(--cream);border-radius:8px}
 .scroll{overflow-x:auto;max-height:24rem;overflow-y:auto}table{border-collapse:collapse;font-size:.85rem;width:100%}td,th{border-bottom:1px solid #5a69ad66;padding:.3rem .6rem;text-align:left}
 .note{margin-top:1rem;font-size:.88rem;color:var(--soft);max-width:60ch}
-.receipt{border:1px solid #5a69ad;border-radius:.5rem;padding:.5rem .8rem;margin:.5rem 0;overflow-wrap:anywhere}#strip table{font-size:.85rem}
+.receipt{border:1px solid #5a69ad;border-radius:.5rem;padding:.5rem .8rem;margin:.5rem 0;overflow-wrap:anywhere}#strip table{font-size:.85rem}#mt{width:100%;font:inherit;border-radius:.5rem;padding:.5rem}
 @media(min-width:60rem){#stage{min-height:min(25rem,48vh);padding:.5rem 0}#out .note{margin-top:.75rem}}
 .away,.away *{animation-play-state:paused!important}
 @media(max-width:37.5rem){main{gap:.8rem;padding-block:.75rem}h1{font-size:2.3rem}header p{font-size:.92rem;line-height:1.4;margin-top:.3rem}#stage{min-height:13.5rem;height:13.5rem;align-content:center;padding:.9rem 0}form{gap:.5rem}input{font-size:1.1rem;padding:.45rem .7rem}label{gap:.15rem}#go{font-size:1.35rem;padding:.45rem}#hint{display:none}#r.on{margin-block:.5rem}}
@@ -112,6 +112,11 @@ summary{cursor:pointer;font:400 1.4rem var(--disp)}#flag{display:grid;gap:.5rem;
 <p>Four synthetic documents, no real people. Pull request 77 on dl1683/irys-stateful-swarms.</p>
 <label><input type="checkbox" id="gate"> Gate ON (entity_resolution). Unticked: Gate OFF (stock blackboard)</label>
 <div id="tr"></div></details>
+<details id="matter"><summary>Matter Audit: check the parties across your documents</summary>
+<p>Paste up to 10 documents, with a line of three dashes (---) between them. It finds names after a title or a role label (Name:, Party:, Nominee:, Shri, Smt.) and misses names in running text. Rules only; nothing is stored. Never paste ID numbers or real private documents.</p>
+<textarea id="mt" rows="9" aria-label="Documents"></textarea>
+<button type="button" id="ms">Load sample matter</button> <button type="button" id="mgo">Audit parties</button>
+<p id="mm" role="status"></p><div id="mr"></div></details>
 <details id="batch"><summary>Batch CSV Audit (up to 100 pairs)</summary>
 <p>CSV with columns name_a,name_b. Rules only; names are not stored. Never include ID numbers.</p>
 <input type="file" id="csv" accept=".csv,text/csv" aria-label="CSV file"> <button type="button" id="s20">Load 20-pair sample</button> <button type="button" id="s100">Load 100-pair benchmark</button>
@@ -315,6 +320,29 @@ fetch("bench/trace.json").then(r => r.ok ? r.json() : Promise.reject()).then(t =
   };
   $("gate").onchange = draw; draw();
 }).catch(() => $("trace").hidden = true);
+/* matter audit */
+let sample = "";
+fetch("bench/trace.json").then(r => r.ok ? r.json() : Promise.reject()).then(t => { sample = t.documents.map(d => d.text.trim()).join("\n---\n"); }).catch(() => {});
+$("ms").onclick = () => { $("mt").value = sample; $("mr").textContent = ""; $("mm").textContent = "Four synthetic documents loaded."; };
+$("mgo").onclick = async () => {
+  $("mr").textContent = "";
+  const documents = $("mt").value.split(/^\s*---\s*$/m).filter(t => t.trim()).map(text => ({text}));
+  if (!documents.length) return $("mm").textContent = "Paste at least one document.";
+  $("mm").textContent = "Checking...";
+  const d = await post("api/matter", {documents}).catch(() => ({}));
+  if (!d.names) return $("mm").textContent = d.error || "Could not check the documents.";
+  $("mm").textContent = `${d.names.length} names found. ${d.false_splits.length} likely the same person, ${d.needs_proof.length} need proof, ${d.merge_risks.length} must not be merged without checking.` + (d.truncated ? " Only the first 60 names were compared." : "");
+  const lines = name => d.names.find(n => n.name === name).seen.map(s => `${s.doc}: ${s.line}`);
+  [["false_splits", "Likely one person, spelled differently"], ["merge_risks", "Look alike: keep separate"], ["needs_proof", "Needs proof"]].forEach(([k, title]) => {
+    if (d[k].length) el("h3", $("mr"), title);
+    d[k].forEach(p => {
+      const card = el("div", $("mr"), "", "receipt");
+      el("strong", card, `${p.a}  /  ${p.b}`);
+      el("div", card, p.reason);
+      [...new Set([...lines(p.a), ...lines(p.b)])].forEach(x => el("div", card, x, "note"));
+    });
+  });
+};
 /* batch audit */
 let audited = [];
 function parseCSV(text) {

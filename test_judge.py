@@ -68,3 +68,35 @@ class JudgeModeTest(unittest.TestCase):
             os.environ.pop("FAST_PATH", None)
             self.assertEqual(app.check("Asha Nair", "NAIR ASHA")["engine"], "Rules-only")
             ask.assert_called_once()
+
+
+class MatterAuditTest(unittest.TestCase):
+    def setUp(self):
+        app.hits.clear()
+        server, self.base = serve(app.Server, app.Handler)
+        self.addCleanup(server.server_close); self.addCleanup(server.shutdown)
+
+    def post(self, *texts):
+        return call(self.base + "/api/matter", json.dumps({"documents": [{"text": t} for t in texts]}).encode())[:2]
+
+    def pairs(self, body, group):
+        return {frozenset((p["a"], p["b"])) for p in body[group]}
+
+    def test_sample_matter_splits_and_merge_risks(self):
+        docs = json.loads((pathlib.Path(app.__file__).with_name("bench") / "trace.json").read_text(encoding="utf-8"))["documents"]
+        status, body = self.post(*[d["text"] for d in docs])
+        self.assertEqual(status, 200)
+        self.assertIn(frozenset(("लक्ष्मी देवी", "Laxmi Devi")), self.pairs(body, "false_splits"))
+        self.assertEqual(self.pairs(body, "merge_risks"), {frozenset(("Amit Sharma", "Sumit Sharma")), frozenset(("R. Kumar", "S. Kumar"))})
+        self.assertNotIn(frozenset(("Amit Sharma", "S. Kumar")), self.pairs(body, "needs_proof"))
+
+    def test_evidence_lines_and_role_labels(self):
+        status, body = self.post("Nominee: Smt. Asha Nair.", "Witness: Nair Asha")
+        self.assertEqual([n["name"] for n in body["names"]], ["Asha Nair", "Nair Asha"])
+        self.assertEqual(body["names"][0]["seen"], [{"doc": "Document 1", "line": "Nominee: Smt. Asha Nair."}])
+
+    def test_blocks_id_numbers_and_limits(self):
+        self.assertEqual(self.post("Name: Asha\nPAN ABCDE1234F")[1]["code"], "ID_NUMBER")
+        self.assertEqual(self.post(*["Name: Asha"] * 11)[0], 400)
+        self.assertEqual(self.post("Name: Asha " + "x " * 11000)[0], 413)
+        self.assertEqual(self.post("")[0], 400)

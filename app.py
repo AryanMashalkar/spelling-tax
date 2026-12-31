@@ -2,7 +2,7 @@
 import json, os, pathlib, socket, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-import model, rules, store, tokens
+import matter, model, rules, store, tokens
 
 MAX_BODY, MAX_NAME = 4096, 100
 MAX_BATCH, MAX_BATCH_BODY = 100, 65536
@@ -112,6 +112,18 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200, {"engine": "Rules-only batch", "disclaimer": DISCLAIMER,
                          "results": [{"result": r["result"], "code": r["code"], "reason": r["reasons"][0] if r["reasons"] else ""} for r in results]})
 
+    def matter(self, documents):
+        """Rules only, no model call, nothing stored or counted."""
+        if not isinstance(documents, list) or not 0 < len(documents) <= matter.MAX_DOCS:
+            return self.fail(400, "BAD_MATTER", f"send 1 to {matter.MAX_DOCS} documents")
+        texts = [d["text"] for d in documents]
+        if not all(isinstance(t, str) and t.strip() for t in texts): raise ValueError
+        if sum(map(len, texts)) > matter.MAX_CHARS: return self.fail(413, "TOO_LARGE", f"keep the documents under {matter.MAX_CHARS} characters together")
+        bad = [i + 1 for i, t in enumerate(texts) if store.looks_like_id(t)]
+        if bad: return self.fail(400, "ID_NUMBER", "Remove ID numbers. Documents: " + ", ".join(map(str, bad)))
+        result = matter.audit([(f"Document {i + 1}", t) for i, t in enumerate(texts)])
+        self.reply(200, {"engine": "Rules-only matter audit", "disclaimer": DISCLAIMER, **result})
+
     def do_OPTIONS(self): self.reply(204)
 
     def do_GET(self):
@@ -130,7 +142,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.partition("?")[0]
-        if path not in ("/api/check", "/api/tokens", "/api/flag", "/api/batch"): return self.fail(404, "NOT_FOUND", "not found")
+        if path not in ("/api/check", "/api/tokens", "/api/flag", "/api/batch", "/api/matter"): return self.fail(404, "NOT_FOUND", "not found")
         if not allow(self.client(), time.monotonic()):
             return self.fail(429, "RATE_LIMITED", "too many requests, try again in a minute")
         try:
@@ -138,10 +150,11 @@ class Handler(BaseHTTPRequestHandler):
             if size < 0: raise ValueError
         except ValueError:
             return self.fail(411, "LENGTH_REQUIRED", "Content-Length required")
-        if size > (MAX_BATCH_BODY if path == "/api/batch" else MAX_BODY): return self.fail(413, "TOO_LARGE", "request too large")
+        if size > (MAX_BATCH_BODY if path in ("/api/batch", "/api/matter") else MAX_BODY): return self.fail(413, "TOO_LARGE", "request too large")
         try:
             data = json.loads(self.rfile.read(size))
             if path == "/api/batch": return self.batch(data["pairs"])
+            if path == "/api/matter": return self.matter(data["documents"])
             names = [data["name_a"], data["name_b"]]
             if not all(isinstance(n, str) and 0 < len(n.strip()) <= MAX_NAME for n in names): raise ValueError
             names = [n.strip() for n in names]

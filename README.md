@@ -5,7 +5,7 @@
 
 ## 30-second judge tour
 
-- **Live:** https://spelling-tax.onrender.com. Click "Try a pair where AI disagreed", then open the Blackboard Trace and Batch CSV Audit sections.
+- **Live:** https://spelling-tax.onrender.com. Click "Try a pair where AI disagreed", then open **Matter Audit** (load the sample: it finds one party spelled three ways and two look-alike pairs that must not be merged), the Blackboard Trace and Batch CSV Audit.
 - **Report (4 pages):** [REPORT.pdf](REPORT.pdf)
 - **Irys pull request:** https://github.com/dl1683/irys-stateful-swarms/pull/77
 - **Run v6 on a free Colab T4:** [bench/serve_v6_colab.ipynb](bench/serve_v6_colab.ipynb)
@@ -54,7 +54,9 @@ The v6 weights are not in this repo (see [AryanM121 on Hugging Face](https://hug
 To run v6 locally: `pip install llama-cpp-python jinja2`, then `python bench/serve_gguf.py v6.gguf` and set `MODEL_URL=http://127.0.0.1:8081`.
 
 ## Routes
-`GET /`, `/api/health`, `/api/stats`, `/bench/results.json`, `/bench/disagreements.json`, `/bench/trace.json`; `POST /api/check`, `/api/tokens`, `/api/flag`, `/api/batch`.
+`GET /`, `/api/health`, `/api/stats`, `/bench/results.json`, `/bench/disagreements.json`, `/bench/trace.json`; `POST /api/check`, `/api/tokens`, `/api/flag`, `/api/batch`, `/api/matter`.
+
+`/api/matter` takes `{"documents":[{"text"}]}` (up to 10, 20,000 characters together). It picks up names after a title or role label, so names in running text are missed. Rules only; nothing is stored.
 
 `/api/batch` takes `{"pairs":[{"name_a","name_b"}]}` with up to 100 pairs. It uses the rules only, stores no names, rejects the whole batch if any pair looks like it holds an ID number, and is counted apart from single checks (`batch_pairs_since_restart`).
 
